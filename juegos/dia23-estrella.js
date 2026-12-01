@@ -50,7 +50,7 @@ window.JUEGOS['dia23-estrella'] = {
       maria: [['maria', '¡Sorpresa, Patricia!'], ['patricia', '¡¿Mamá?! ¿Pero qué haces tú aquí?'], ['maria', '¡Hemos venido a pasar la Nochebuena contigo! Hasta Holly ha querido subir. Sigue, que falta poco.']],
       yago: [['yago', '¡Ho, ho, ho! ¿A quién buscas, hija?'], ['patricia', '¡¿Papá?! ¡Pero si vas vestido de Papá Noel!'], ['yago', '¡Esta noche me toca a mí! Lambin y yo te esperamos. Venga, que la estrella te espera en el tejado.']]
     };
-    // en dias.json se pueden cambiar: "familia": { "cristina": [["cristina", "..."], ["patricia", "..."]], ... }
+    // en dias.json se pueden cambiar: "familia": { "maria": [["maria", "..."], ["patricia", "..."]], ... }
     const CHARLAS = {};
     for (const k in CHARLAS_BASE) {
       const otra = datos && datos.familia && Array.isArray(datos.familia[k]) ? datos.familia[k] : null;
