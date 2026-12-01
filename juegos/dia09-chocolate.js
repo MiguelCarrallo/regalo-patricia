@@ -298,9 +298,9 @@ window.JUEGOS['dia09-chocolate'] = {
     }
     function mascotasCocina(ctx, t) {
       Comun.mascota(ctx, 'holly', 300, 184, -1, t, 'dormida', 2);
-      const s = vaiven(t + 20, 16, 100, 230), l = vaiven(t, 14, 12, 76);
-      Comun.mascota(ctx, 'suri', Math.round(s.x), 183, s.mira, t, 'andar', 2);
-      Comun.mascota(ctx, 'lambin', Math.round(l.x), 183, l.mira, t, 'andar', 2);
+      const s = vaiven(t + 20, 16, 100, 230), l = vaiven(t, 14, 22, 100);
+      Comun.mascota(ctx, 'suri', Math.round(s.x), 179, s.mira, t, 'andar', 2);
+      Comun.mascota(ctx, 'lambin', Math.round(l.x), 179, l.mira, t, 'andar');
     }
 
     function dibujar(ctx, api) {

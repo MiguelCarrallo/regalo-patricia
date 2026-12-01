@@ -129,7 +129,7 @@ window.JUEGOS['dia13-ladrillos'] = {
       for (const p of polvo) ctx.fillRect(Math.round(p.x), Math.round(p.y), 2, 2);
       // la chica mira la obra desde un lado
       Sprites.personaje(ctx, -34, 0, 1, terminado > 0 && Math.floor(api.t * 6) % 2 ? 'andar' : 'idle', api.t);
-      Comun.mascota(ctx, 'lambin', -64, 0, 1, api.t, 'peluche');                   // Lambin juega con su peluchín mientras ella construye
+      Comun.mascota(ctx, 'lambin', -78, 0, 1, api.t, 'peluche');                   // Lambin juega con su peluchín mientras ella construye
       ctx.restore();
 
       const e = api.textoEscala;

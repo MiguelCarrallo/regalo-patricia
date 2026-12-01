@@ -393,26 +393,31 @@ const Comun = (() => {
       ctx.fillRect(Math.round(x + mira * a - (mira < 0 ? w : 0)), Math.round(y + b), w, h);
     };
     const paso = Math.floor(t * 8) % 2, cola = Math.floor(t * 5) % 2;
-    if (tipo === 'lambin') {
-      const pelo = '#d6a066', osc = '#b9803a', oreja = '#8a5a24', tinta = PALETA.tinta;
-      const patas = pose === 'andar' ? (paso ? [-6, 2] : [-4, 0]) : [-6, 1];
-      R(pelo, -7, -9, 12, 6); R(osc, -7, -9, 12, 1);                                   // cuerpo
-      R(pelo, patas[0], -3, 2, 3); R(pelo, patas[1], -3, 2, 3);                        // patas
-      R(pelo, -9, -12 + cola, 2, 5);                                                   // cola que se mueve
-      if (pose === 'peluche') {                                                        // juega con su peluche: lo zarandea y lo lanza
-        const salto = Math.floor(t * 3) % 4 === 0 ? 4 : 0, b = Math.floor(t * 6) % 2;
-        R(pelo, 4, -9, 3, 4); R(pelo, 6, -8 + b, 6, 6); R(oreja, 6, -8 + b, 2, 4);
-        R(tinta, 10, -6 + b, 1, 1); R(tinta, 12, -4 + b, 1, 1); R('#ff8a2a', 4, -9, 3, 1);
-        const ox = 14, oy = -5 - salto;                                                // el peluchín (un osito marrón)
-        R('#a8643c', ox, oy, 5, 4); R('#a8643c', ox, oy - 1, 1, 1); R('#a8643c', ox + 4, oy - 1, 1, 1);
-        R('#f3d9a8', ox + 1, oy + 1, 3, 2); R(tinta, ox + 1, oy, 1, 1); R(tinta, ox + 3, oy, 1, 1);
-      } else if (pose === 'olfatear') {                                                       // el hocico casi pegado al suelo
+    if (tipo === 'lambin') {                                                           // perra grande, de patas y orejas largas
+      const pelo = '#d9a45e', osc = '#b9803a', crema = '#f1dfbb', pata = '#fff6e4', oreja = '#a8743a', puntaOreja = '#7a4f24', tinta = PALETA.tinta;
+      const baja = pose === 'olfatear' || pose === 'peluche';
+      const m = pose === 'andar' ? paso : 0;                                         // paso al andar: las patas se cruzan
+      R(pelo, -10, -14, 17, 7); R(osc, -10, -14, 17, 1); R(crema, -8, -8, 13, 1);      // cuerpo
+      R(pelo, -10, -7, 3, 5); R(crema, -10, -3, 3, 1); R(pata, -10 + m * 2, -2, 3, 2); // patas de atrás
+      R(pelo, -6, -7, 2, 5); R(pata, -6 - m * 2, -2, 3, 2);
+      R(pelo, 3, -7, 2, 5); R(pata, 3 + m * 2, -2, 3, 2);                              // patas de delante
+      R(pelo, 5, -7, 2, 5); R(pata, 5 - m * 2, -2, 3, 2);
+      R(pelo, -12, -14, 2, 3); R(pelo, -13, -17 + cola, 2, 4);                         // cola larga que se mueve
+      R('#ff8a2a', 5, baja ? -14 : -15, 3, 1);                                         // collar
+      if (baja) {                                                                      // la cabeza abajo: olfateando o jugando
         const b = Math.floor(t * 6) % 2;
-        R(pelo, 4, -9, 3, 4); R(pelo, 6, -8 + b, 6, 6); R(oreja, 6, -8 + b, 2, 4);
-        R(tinta, 10, -6 + b, 1, 1); R(tinta, 12, -4 + b, 1, 1); R('#ff8a2a', 4, -9, 3, 1);
+        R(pelo, 5, -16, 4, 6); R(pelo, 8, -11 + b, 7, 5); R(pelo, 14, -8 + b, 5, 3); R(crema, 12, -7 + b, 5, 2);
+        R(tinta, 18, -8 + b, 2, 2); R(tinta, 11, -10 + b, 1, 1);
+        R(oreja, 8, -11 + b, 3, 8); R(puntaOreja, 8, -5 + b, 3, 2);                    // orejas largas colgando
+        if (pose === 'peluche') {
+          const salto = Math.floor(t * 3) % 4 === 0 ? 4 : 0, ox = 21, oy = -5 - salto;   // su peluchín (un osito marrón)
+          R('#a8643c', ox, oy, 5, 4); R('#a8643c', ox, oy - 1, 1, 1); R('#a8643c', ox + 4, oy - 1, 1, 1);
+          R('#f3d9a8', ox + 1, oy + 1, 3, 2); R(tinta, ox + 1, oy, 1, 1); R(tinta, ox + 3, oy, 1, 1);
+        }
       } else {
-        R(pelo, 4, -14, 6, 6); R(oreja, 4, -14, 2, 4); R(tinta, 8, -12, 1, 1); R(tinta, 10, -10, 1, 1);
-        R('#ff8a2a', 4, -9, 4, 1);                                                     // collar
+        R(pelo, 5, -20, 4, 7); R(pelo, 7, -23, 6, 5); R(pelo, 12, -21, 5, 3); R(crema, 11, -19, 5, 2);   // cuello, cabeza y hocico
+        R(tinta, 16, -21, 2, 2); R(tinta, 10, -22, 1, 1);                              // nariz y ojo
+        R(oreja, 7, -23, 3, 8); R(puntaOreja, 7, -17, 3, 2);                           // orejas largas colgando
       }
     } else {
       const holly = tipo === 'holly', c = holly ? '#8a6a45' : '#f4f4f8', sombra = holly ? '#5a4228' : '#cfd2e0';

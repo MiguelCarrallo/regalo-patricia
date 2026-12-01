@@ -197,8 +197,8 @@ window.JUEGOS['dia07-muneco'] = {
       if (adornos) pintarAdornos(ctx, adornos);
       // Lambin llega trotando desde un lado, se acerca al muñeco y lo huele
       if (terminado > 0.2) {
-        const lx = Math.max(44, Math.floor(ancho / K / 2) + 12 - (terminado - 0.2) * 70);
-        Comun.mascota(ctx, 'lambin', Math.round(lx), 0, -1, api.t, lx > 44 ? 'andar' : 'olfatear');
+        const lx = Math.max(54, Math.floor(ancho / K / 2) + 12 - (terminado - 0.2) * 70);
+        Comun.mascota(ctx, 'lambin', Math.round(lx), 0, -1, api.t, lx > 54 ? 'andar' : 'olfatear');
       }
       if (rodando) pintarPieza(ctx, rodando, rodando.x, rodando.y);
       ctx.fillStyle = C.nieve;
