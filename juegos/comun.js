@@ -374,5 +374,50 @@ const Comun = (() => {
     };
   }
 
-  return { ANCHO, ALTO, PALETA, crearLienzo, crearEntrada, texto, medir, altoTexto, envolver, caja, panel, fondoNoche, crearJuego };
+
+  /* ---------- Mascotas de Patricia (se dibujan en varios juegos) ----------
+     tipo: 'lambin' (la perra), 'holly' (gata atigrada), 'suri' (gata blanca).
+     (x, y) = los pies; mira = 1 derecha / -1 izquierda; t = segundos (para animar).
+     pose: 'quieta' | 'andar' | 'olfatear' (perra, con el hocico abajo) | 'dormida' (gatas). */
+  function mascota(ctx, tipo, x, y, mira, t, pose) {
+    pose = pose || 'quieta';
+    mira = mira < 0 ? -1 : 1;
+    const R = (c, a, b, w, h) => {
+      ctx.fillStyle = c;
+      ctx.fillRect(Math.round(x + mira * a - (mira < 0 ? w : 0)), Math.round(y + b), w, h);
+    };
+    const paso = Math.floor(t * 8) % 2, cola = Math.floor(t * 5) % 2;
+    if (tipo === 'lambin') {
+      const pelo = '#d6a066', osc = '#b9803a', oreja = '#8a5a24', tinta = PALETA.tinta;
+      const patas = pose === 'andar' ? (paso ? [-6, 2] : [-4, 0]) : [-6, 1];
+      R(pelo, -7, -9, 12, 6); R(osc, -7, -9, 12, 1);                                   // cuerpo
+      R(pelo, patas[0], -3, 2, 3); R(pelo, patas[1], -3, 2, 3);                        // patas
+      R(pelo, -9, -12 + cola, 2, 5);                                                   // cola que se mueve
+      if (pose === 'olfatear') {                                                       // el hocico casi pegado al suelo
+        const b = Math.floor(t * 6) % 2;
+        R(pelo, 4, -9, 3, 4); R(pelo, 6, -8 + b, 6, 6); R(oreja, 6, -8 + b, 2, 4);
+        R(tinta, 10, -6 + b, 1, 1); R(tinta, 12, -4 + b, 1, 1); R('#ff8a2a', 4, -9, 3, 1);
+      } else {
+        R(pelo, 4, -14, 6, 6); R(oreja, 4, -14, 2, 4); R(tinta, 8, -12, 1, 1); R(tinta, 10, -10, 1, 1);
+        R('#ff8a2a', 4, -9, 4, 1);                                                     // collar
+      }
+    } else {
+      const holly = tipo === 'holly', c = holly ? '#8a6a45' : '#f4f4f8', sombra = holly ? '#5a4228' : '#cfd2e0';
+      if (pose === 'dormida') {                                                        // hecha un ovillo
+        R(c, -6, -4, 12, 4); R(sombra, -6, -1, 12, 1); R(c, 4, -5, 4, 3); R(sombra, 7, -4, 2, 1);
+        if (holly) { R(sombra, -3, -4, 1, 2); R(sombra, 0, -4, 1, 2); }
+        if (Math.floor(t * 0.8) % 2) R(PALETA.lilaClaro, 8, -10, 2, 2);               // un pequeño «z»
+        return;
+      }
+      const patas = pose === 'andar' ? (paso ? [-4, 1] : [-2, -1]) : [-4, 1];
+      R(c, -5, -6, 9, 5); R(sombra, -5, -2, 9, 1);                                     // cuerpo
+      R(c, patas[0], -1, 2, 1); R(c, patas[1], -1, 2, 1);                              // patitas
+      R(c, 2, -10, 5, 5); R(c, 2, -11, 1, 1); R(c, 6, -11, 1, 1);                      // cabeza y orejas
+      R(PALETA.oroClaro, 3, -9, 1, 1); R(PALETA.oroClaro, 5, -9, 1, 1);               // ojos
+      R(c, -7, -10 + cola, 1, 5);                                                      // cola
+      if (holly) { R(sombra, -3, -6, 1, 2); R(sombra, 0, -6, 1, 2); R(sombra, 4, -10, 1, 1); }   // rayas de atigrada
+    }
+  }
+
+  return { ANCHO, ALTO, PALETA, crearLienzo, crearEntrada, texto, medir, altoTexto, envolver, caja, panel, fondoNoche, crearJuego, mascota };
 })();

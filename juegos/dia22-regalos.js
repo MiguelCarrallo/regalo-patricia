@@ -122,6 +122,7 @@ window.JUEGOS['dia22-regalos'] = {
       });
       // la chica en el tejado, con el saco de regalos
       Sprites.personaje(ctx, 36, TEJADO_Y - 2, 1, cargando ? 'andar' : 'idle', t);
+      Comun.mascota(ctx, 'suri', 66, TEJADO_Y - 2, -1, t, 'quieta');            // Suri se ha subido al tejado
       r(ctx, '#6b4a2a', 18, TEJADO_Y - 14, 9, 12); r(ctx, '#8a6238', 18, TEJADO_Y - 14, 9, 2);
       // trayectoria orientativa mientras se carga (puntos)
       if (cargando && !vuelo) {

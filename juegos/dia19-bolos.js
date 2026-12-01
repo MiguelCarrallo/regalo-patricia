@@ -205,6 +205,7 @@ window.JUEGOS['dia19-bolos'] = {
       }
       // la chica detrás de la línea
       Sprites.personaje(ctx, Math.round(fase === 'rodando' ? bolaX : bolaX) + 10, SALIDA_Y + 30, -1, 'idle', t);
+      Comun.mascota(ctx, 'lambin', 140, SALIDA_Y + 32, -1, t, 'quieta');          // Lambin anima desde el montón de nieve
       // el stick de hockey: se echa hacia atrás al apuntar y golpea al lanzar (azul marino y amarillo, los colores del club)
       {
         const golpe = fase === 'rodando' && bola && bola.y > SALIDA_Y - 16, hx = Math.round(bolaX) + 7, hy = SALIDA_Y + 20;

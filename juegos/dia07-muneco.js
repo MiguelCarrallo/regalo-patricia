@@ -51,7 +51,7 @@ window.JUEGOS['dia07-muneco'] = {
         const antes = adornos;
         adornos = Math.min(4, Math.floor((terminado - 0.3) / 0.35) + 1);
         if (adornos > antes) Sonido.efecto('coger');
-        if (terminado > 2.3) api.ganar();
+        if (terminado > 4.8) api.ganar();                                  // da tiempo a que llegue Lambin y huela el muñeco
         return;
       }
 
@@ -195,6 +195,11 @@ window.JUEGOS['dia07-muneco'] = {
       ctx.fillStyle = C.nieve3; ctx.fillRect(-29, 0, 59, 2);
       for (const p of monton) pintarPieza(ctx, p, p.x, p.y);
       if (adornos) pintarAdornos(ctx, adornos);
+      // Lambin llega trotando desde un lado, se acerca al muñeco y lo huele
+      if (terminado > 0.2) {
+        const lx = Math.max(44, Math.floor(ancho / K / 2) + 12 - (terminado - 0.2) * 70);
+        Comun.mascota(ctx, 'lambin', Math.round(lx), 0, -1, api.t, lx > 44 ? 'andar' : 'olfatear');
+      }
       if (rodando) pintarPieza(ctx, rodando, rodando.x, rodando.y);
       ctx.fillStyle = C.nieve;
       for (const t of trozos) ctx.fillRect(Math.round(t.x), Math.round(t.y), 2, 2);

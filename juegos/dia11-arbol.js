@@ -233,7 +233,8 @@ window.JUEGOS['dia11-arbol'] = {
     function disposicion(api) {
       const e = api.textoEscala, altoCaja = Comun.altoTexto(e) + 8;
       const arriba = 6 + (altoCaja + 6) * (api.ancho - api.margenDerecho < 330 ? 2 : 1) + Comun.altoTexto(e + 1) + 12;
-      const K = Math.max(1, Math.min(3, Math.floor(Math.min(api.ancho / 322, (api.alto - arriba - 4) / 232))));
+      // al doble o al triple si sobra pantalla; en un móvil bajito se reduce un poco para que quepa la sala entera
+      const kk = Math.min(3, api.ancho / 322, (api.alto - arriba - 4) / 232), K = kk >= 1 ? Math.floor(kk) : Math.max(0.5, kk);
       const x0 = Math.floor((api.ancho - 320 * K) / 2), y0 = arriba + Math.max(0, Math.floor((api.alto - arriba - 230 * K) / 2));
       return { K, x0, y0, e, altoCaja, arriba };
     }
@@ -245,6 +246,8 @@ window.JUEGOS['dia11-arbol'] = {
       ctx.translate(d.x0, d.y0);
       ctx.scale(d.K, d.K);
       ctx.drawImage(fondo || (fondo = crearFondo()), 0, 0);
+      Comun.mascota(ctx, 'suri', 104, 226, 1, t, 'quieta');                       // Suri mira el árbol y Holly duerme al otro lado
+      Comun.mascota(ctx, 'holly', 272, 227, -1, t, 'dormida');
       // el modelo: su título y sus adornos (pequeños)
       texto(ctx, 'MODELO', MODELO.x + Math.floor(MODELO.w / 2), MODELO.y + 5, C.oroClaro, { centro: true });
       modelo.forEach((a, h) => { if (a !== null) { const [x, y] = enModelo(HUECOS[h]); adorno(ctx, ADORNOS[a], x, y, t, 1); } });

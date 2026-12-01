@@ -175,6 +175,7 @@ window.JUEGOS['dia04-planta'] = {
       if (crecer > 0 && Math.floor(crecer * 10) % 2) ctx.translate(0, -1);   // da un saltito al crecer
       planta(ctx, etapa, api.t);
       ctx.restore();
+      Comun.mascota(ctx, 'holly', 70, 0, -1, api.t, 'dormida');                 // Holly duerme junto a la maceta
       ctx.restore();
 
       // barra: izquierda poca agua, derecha demasiada

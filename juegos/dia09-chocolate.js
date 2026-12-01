@@ -290,6 +290,19 @@ window.JUEGOS['dia09-chocolate'] = {
       return { K, x0, y0, altoCaja, e, izq, pasoY };
     }
 
+    // Las mascotas de la casa se pasean por la cocina (solo de adorno, no estorban): Holly duerme en un rincón,
+    // Suri cruza de lado a lado y Lambin trota por la izquierda, abajo
+    function vaiven(t, vel, x0, x1) {
+      const largo = x1 - x0, p = (t * vel) % (2 * largo);
+      return p < largo ? { x: x0 + p, mira: 1 } : { x: x1 - (p - largo), mira: -1 };
+    }
+    function mascotasCocina(ctx, t) {
+      Comun.mascota(ctx, 'holly', 303, 182, -1, t, 'dormida');
+      const s = vaiven(t + 20, 16, 100, 230), l = vaiven(t, 14, 10, 80);
+      Comun.mascota(ctx, 'suri', Math.round(s.x), 184, s.mira, t, 'andar');
+      Comun.mascota(ctx, 'lambin', Math.round(l.x), 183, l.mira, t, 'andar');
+    }
+
     function dibujar(ctx, api) {
       const d = disposicion(api);
       ctx.fillStyle = '#1b1426'; ctx.fillRect(0, 0, api.ancho, api.alto);
@@ -298,6 +311,7 @@ window.JUEGOS['dia09-chocolate'] = {
       ctx.scale(d.K, d.K);
       ctx.drawImage(fondo || (fondo = crearFondo()), 0, 0);
       for (const p of PUESTOS) puesto(ctx, p, api.t);
+      mascotasCocina(ctx, api.t);
       // resalte del puesto que tiene delante
       if (cercano) {
         const p = cercano, o = Math.floor(api.t * 3) % 2;
