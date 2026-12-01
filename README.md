@@ -18,6 +18,9 @@ py -m http.server 8000
 ```
 y abre <http://localhost:8000/>.
 
+### Reiniciar el progreso
+Abre la página con `?reiniciar=1` (por ejemplo `https://miguelcarrallo.github.io/adviento-patricia/?reiniciar=1`): borra lo guardado en ese navegador (puertas jugadas, intro del muñeco, extras y récords) y vuelve a empezar. Hay que hacerlo en cada dispositivo (y en la app de la pantalla de inicio, que guarda aparte).
+
 ### Simular la fecha
 Añade `?debug=1&dia=N` a la URL, por ejemplo `http://localhost:8000/?debug=1&dia=12` (con `dia=0` simulas antes de diciembre). En modo debug el progreso se guarda aparte. Con `&abrir=N` se abre esa puerta nada más cargar, para probar su contenido.
 

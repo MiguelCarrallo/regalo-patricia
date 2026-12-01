@@ -6,6 +6,17 @@ const Dias = (() => {
   const debug = params.get('debug') === '1';
   const CLAVE = debug ? 'adviento.progreso.debug' : 'adviento.progreso';
 
+  // Reinicio: abrir la página con ?reiniciar=1 borra todo lo guardado en ese navegador (puertas jugadas, intro del muñeco,
+  // pistas de los extras y récords). Se conserva solo el sonido. Después quita el parámetro de la dirección.
+  if (params.get('reiniciar') === '1') {
+    try {
+      for (const k of Object.keys(localStorage)) if (k.startsWith('adviento.') && k !== 'adviento.silencio') localStorage.removeItem(k);
+    } catch (e) { /* sin almacenamiento */ }
+    params.delete('reiniciar');
+    const resto = params.toString();
+    try { history.replaceState(null, '', location.pathname + (resto ? '?' + resto : '') + location.hash); } catch (e) { /* nada */ }
+  }
+
   let datos = [];                 // entradas de dias.json
   let bienvenida = null;          // lo que cuenta el muñeco de nieve (dias.json → bienvenida)
   let extras = {};                // juegos extra (dias.json → canelones, bocadillo): se pueden jugar cualquier día
