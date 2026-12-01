@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Calendario de Adviento</title>
+  <link rel="stylesheet" href="style.css?v=202612011133">
+</head>
+<body>
+  <div id="escena">
+    <div id="marco">
+      <canvas id="lienzo" width="320" height="240"></canvas>
+      <div id="hud">
+        <div id="info"></div>
+        <dl id="leyenda" aria-label="Controles">
+          <div><dt>← →</dt><dd>Andar</dd></div>
+          <div><dt>↑ ↓</dt><dd>Subir y bajar (en la escalera)</dd></div>
+          <div><dt>Espacio / Enter</dt><dd>Abrir puerta</dd></div>
+          <div><dt>Esc</dt><dd>Cerrar / salir de pantalla completa</dd></div>
+        </dl>
+      </div>
+      <button id="pantalla-completa" type="button" title="Pantalla completa" aria-label="Pantalla completa">
+        <svg viewBox="0 0 10 10" fill="currentColor"><path d="M0 0h4v1H1v3H0zM6 0h4v4H9V1H6zM0 6h1v3h3v1H0zM9 6h1v4H6V9h3z"/></svg>
+      </button>
+      <button id="silencio" type="button" title="Sonido" aria-label="Activar o silenciar el sonido">♪</button>
+      <div id="pista"></div>
+      <div id="dialogo" class="oculto" role="dialog" aria-live="polite">
+        <canvas id="dialogo-retrato" width="32" height="40"></canvas>
+        <div class="bocadillo">
+          <div id="dialogo-nombre"></div>
+          <p id="dialogo-texto"></p>
+          <span id="dialogo-sigue">▼</span>
+        </div>
+      </div>
+      <div id="pantalla-juego" class="oculto" role="dialog" aria-label="Minijuego">
+        <div id="juego-contenedor"></div>
+        <button id="juego-cerrar" class="boton-pixel" type="button" aria-label="Cerrar el minijuego">X</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controles táctiles: cruceta abajo a la izquierda y botón de acción abajo a la derecha, sobre la escena -->
+  <div id="tactil" aria-label="Controles táctiles">
+    <div class="cruz">
+      <button class="tecla arriba" data-tecla="arriba" aria-label="Arriba">▲</button>
+      <button class="tecla izquierda" data-tecla="izquierda" aria-label="Izquierda">◀</button>
+      <span class="centro" aria-hidden="true"></span>
+      <button class="tecla derecha" data-tecla="derecha" aria-label="Derecha">▶</button>
+      <button class="tecla abajo" data-tecla="abajo" aria-label="Abajo">▼</button>
+    </div>
+    <button class="tecla grande" data-tecla="accion">ABRIR</button>
+  </div>
+
+  <!-- En el móvil en vertical: hay que girarlo (no se puede jugar en vertical) -->
+  <div id="girar" role="dialog" aria-label="Gira el móvil">
+    <div class="movil" aria-hidden="true"><span></span></div>
+    <p>Gira el móvil para jugar en horizontal</p>
+  </div>
+
+  <div id="modal" class="oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="caja" tabindex="-1">
+      <div class="barra">
+        <span id="modal-dia"></span>
+        <button id="modal-cerrar" class="boton-pixel" aria-label="Cerrar">X</button>
+      </div>
+      <h2 id="modal-titulo"></h2>
+      <img id="modal-foto" class="oculto" alt="">
+      <p id="modal-texto"></p>
+      <div id="modal-juego"></div>
+    </div>
+  </div>
+
+  <noscript>Este calendario necesita JavaScript.</noscript>
+
+  <script>window.VERSION = '202612011133';   // versión de esta publicación (la usan los minijuegos y dias.json)</script>
+  <script src="js/sprites.js?v=202612011133"></script>
+  <script src="js/edificio.js?v=202612011133"></script>
+  <script src="js/sonido.js?v=202612011133"></script>
+  <script src="js/dias.js?v=202612011133"></script>
+  <script src="juegos/comun.js?v=202612011133"></script>
+  <script src="js/main.js?v=202612011133"></script>
+</body>
+</html>

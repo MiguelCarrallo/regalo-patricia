@@ -1,0 +1,355 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #05060f;
+  color: #f4ecd0;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+#escena {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #0b1030;
+}
+
+#marco { position: absolute; inset: 0; }
+
+#lienzo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  image-rendering: pixelated;
+}
+
+#pantalla-completa {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #f2d36b;
+  background: rgba(27, 31, 59, 0.9);
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 -2px 0 0 #f2d36b, 0 2px 0 0 #f2d36b, -2px 0 0 0 #f2d36b, 2px 0 0 0 #f2d36b;
+}
+#pantalla-completa:hover, #silencio:hover { background: #26305f; }
+#silencio {
+  position: absolute;
+  top: 4px;
+  right: 46px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font: inherit;
+  font-size: 20px;
+  color: #f2d36b;
+  background: rgba(27, 31, 59, 0.9);
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 -2px 0 0 #f2d36b, 0 2px 0 0 #f2d36b, -2px 0 0 0 #f2d36b, 2px 0 0 0 #f2d36b;
+}
+#silencio.apagado { color: #6a6f8c; text-decoration: line-through; box-shadow: 0 -2px 0 0 #6a6f8c, 0 2px 0 0 #6a6f8c, -2px 0 0 0 #6a6f8c, 2px 0 0 0 #6a6f8c; }
+#pantalla-completa svg { width: 20px; height: 20px; shape-rendering: crispEdges; }
+#pantalla-completa[hidden] { display: none; }
+
+/* HUD fijo arriba a la izquierda: fecha y leyenda de controles */
+#hud {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  max-width: calc(100% - 60px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: clamp(10px, 1.9vmin, 14px);
+  line-height: 1.25;
+  pointer-events: none;
+}
+#info, #leyenda, #pista {
+  padding: 4px 8px;
+  background: rgba(8, 5, 26, 0.85);
+  box-shadow: 0 -2px 0 0 #6e1c84, 0 2px 0 0 #6e1c84, -2px 0 0 0 #6e1c84, 2px 0 0 0 #6e1c84;
+  text-shadow: 2px 2px 0 #3c1058;
+}
+#info { color: #e6c8ff; }
+#leyenda { margin: 0; color: #fff; }
+#leyenda > div { display: flex; gap: 10px; }
+#leyenda dt { min-width: 9.5em; color: #c8a0ff; }
+#leyenda dd { margin: 0; }
+@media (pointer: coarse) { #leyenda { display: none; } }   /* en táctil ya están los botones */
+
+/* Avisos (puerta aún cerrada, errores) */
+#pista {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 16px);
+  font-size: clamp(10px, 1.9vmin, 14px);
+  color: #fff;
+  pointer-events: none;
+}
+#pista:empty, #info:empty { display: none; }
+
+/* ---------- Diálogo estilo RPG: retrato + caja de texto abajo ---------- */
+#dialogo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+}
+#dialogo-retrato {
+  flex: none;
+  height: clamp(120px, 34vh, 320px);
+  width: auto;
+  aspect-ratio: 4 / 5;
+  image-rendering: pixelated;
+  filter: drop-shadow(4px 4px 0 rgba(5, 4, 18, 0.6));
+}
+#dialogo-retrato.oculto + .bocadillo { margin-left: 0; }
+/* conversación: quien habla a la derecha va al otro lado, mirando hacia el centro */
+#dialogo.derecha { flex-direction: row-reverse; }
+#dialogo.derecha #dialogo-retrato { transform: scaleX(-1); }
+#dialogo.derecha #dialogo-nombre { left: auto; right: 4px; background: #3a4478; }
+.bocadillo {
+  position: relative;
+  flex: 1;
+  min-height: 5.6em;
+  padding: 16px 20px 22px;
+  font-size: clamp(14px, 2.6vmin, 22px);
+  line-height: 1.4;
+  color: #1d1a2e;
+  background: #f8f8f0;
+  box-shadow:
+    0 -4px 0 0 #f8f8f0, 0 4px 0 0 #f8f8f0, -4px 0 0 0 #f8f8f0, 4px 0 0 0 #f8f8f0,
+    0 -8px 0 0 #3a4478, 0 8px 0 0 #3a4478, -8px 0 0 0 #3a4478, 8px 0 0 0 #3a4478,
+    0 0 0 4px #3a4478, inset 0 0 0 3px #8a94c8;
+  margin: 8px;
+}
+#dialogo-nombre {
+  position: absolute;
+  top: -1.9em;
+  left: 4px;
+  padding: 2px 12px;
+  color: #fff;
+  background: #c8383f;
+  box-shadow: 0 -3px 0 0 #3a4478, -3px 0 0 0 #3a4478, 3px 0 0 0 #3a4478;
+}
+#dialogo-nombre:empty { display: none; }
+#dialogo-texto { margin: 0; white-space: pre-wrap; }
+#dialogo-sigue {
+  position: absolute;
+  right: 14px;
+  bottom: 6px;
+  color: #c8383f;
+  animation: sigue 0.7s steps(2) infinite;
+}
+#dialogo-sigue.oculto { display: none; }
+@keyframes sigue { 50% { transform: translateY(4px); } }
+
+/* ---------- Minijuegos: ocupan toda la escena ---------- */
+#pantalla-juego {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: #05060f;
+}
+#juego-contenedor {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lienzo-juego {
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+#juego-cerrar { position: absolute; top: 4px; right: 4px; z-index: 2; width: 34px; height: 34px; min-height: 0; padding: 0; }
+/* Durante un minijuego, pantalla completa y sonido siguen a mano, a la izquierda de la X */
+body.jugando #pantalla-completa { z-index: 7; right: 46px; }
+body.jugando #silencio { z-index: 7; right: 88px; }
+#juego-contenedor .saltar { position: absolute; right: 10px; bottom: 10px; z-index: 2; }
+.juego-error { max-width: 420px; padding: 16px; text-align: center; }
+
+/* ---------- Controles táctiles: encima de la escena, sin quitarle sitio ---------- */
+#tactil {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;                              /* por encima del minijuego, por debajo del modal */
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 10px calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  pointer-events: none;                    /* solo los botones reciben toques */
+  touch-action: none;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  #tactil { display: flex; }
+}
+#tactil .tecla { pointer-events: auto; opacity: 0.82; }
+#tactil .tecla.activa { opacity: 1; }
+.cruz {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(3, 52px);
+}
+.cruz .tecla { width: 52px; height: 52px; margin: 0; font-size: 20px; }
+.cruz .arriba { grid-area: 1 / 2; }
+.cruz .izquierda { grid-area: 2 / 1; }
+.cruz .centro { grid-area: 2 / 2; background: #1b2245; opacity: 0.82; }
+.cruz .derecha { grid-area: 2 / 3; }
+.cruz .abajo { grid-area: 3 / 2; }
+#tactil .tecla.grande { width: 84px; height: 84px; border-radius: 0; margin: 0 0 10px; }
+/* con los controles encima, los textos de abajo suben y el diálogo no queda tapado por la cruceta */
+@media (pointer: coarse), (max-width: 700px) {
+  #pista { bottom: 172px; }
+  #dialogo { bottom: auto; top: 0; }
+}
+
+/* ---------- Aviso de girar el móvil (táctil en vertical): obligatorio, tapa todo ---------- */
+#girar { display: none; }
+@media (pointer: coarse) and (orientation: portrait) {
+  #girar {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 24px;
+    background: #0b1030;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+}
+#girar p { margin: 0; max-width: 260px; color: #f2c94c; }
+#girar .movil {
+  width: 46px;
+  height: 80px;
+  border: 6px solid #f4ecd0;
+  box-shadow: 0 0 0 3px #16161c;
+  background: #26305f;
+  position: relative;
+  animation: girar-movil 2.4s steps(1) infinite;
+}
+#girar .movil span { position: absolute; left: 50%; bottom: 4px; width: 8px; height: 4px; margin-left: -4px; background: #f4ecd0; }
+@keyframes girar-movil {
+  0%, 35% { transform: rotate(0deg); }
+  45%, 90% { transform: rotate(-90deg); }
+}
+@media (prefers-reduced-motion: reduce) { #girar .movil { animation: none; transform: rotate(-90deg); } }
+
+.tecla {
+  width: 58px;
+  height: 58px;
+  font: inherit;
+  font-size: 22px;
+  color: #f4ecd0;
+  background: #26305f;
+  border: 0;
+  box-shadow:
+    0 -3px 0 0 #6674c4, 0 3px 0 0 #10142e,
+    -3px 0 0 0 #6674c4, 3px 0 0 0 #10142e;
+  margin: 3px;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tecla.grande { width: 92px; font-size: 16px; background: #8a2c33; box-shadow:
+    0 -3px 0 0 #e0666c, 0 3px 0 0 #3c1014,
+    -3px 0 0 0 #e0666c, 3px 0 0 0 #3c1014; }
+.tecla.activa { transform: translateY(3px); filter: brightness(1.3); }
+
+/* ---------- Modal pixel art ---------- */
+#modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(3, 4, 14, 0.78);
+}
+.oculto { display: none !important; }
+
+.caja {
+  width: min(480px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 14px 16px 18px;
+  background: #1b1f3b;
+  outline: none;
+  box-shadow:
+    0 -4px 0 0 #f2d36b, 0 4px 0 0 #f2d36b,
+    -4px 0 0 0 #f2d36b, 4px 0 0 0 #f2d36b,
+    0 0 0 8px #8a2c33,
+    0 -8px 0 0 #05060f, 0 8px 0 0 #05060f;
+}
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f2d36b;
+  font-size: 14px;
+}
+.caja h2 { margin: 10px 0; font-size: 20px; color: #fff; }
+.caja p { margin: 10px 0; font-size: 16px; line-height: 1.45; white-space: pre-wrap; }
+.caja img {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+  border: 4px solid #f2d36b;
+  background: #05060f;
+}
+
+.boton-pixel {
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 14px;
+  color: #fff;
+  background: #8a2c33;
+  border: 0;
+  cursor: pointer;
+  box-shadow:
+    0 -3px 0 0 #e0666c, 0 3px 0 0 #3c1014,
+    -3px 0 0 0 #e0666c, 3px 0 0 0 #3c1014;
+  margin: 3px;
+}
+.boton-pixel:hover:not(:disabled) { filter: brightness(1.2); }
+.boton-pixel:active:not(:disabled) { transform: translateY(2px); }
+.boton-pixel:disabled { filter: grayscale(1) brightness(.7); cursor: default; }

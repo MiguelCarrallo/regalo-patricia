@@ -1,0 +1,65 @@
+{
+  "bienvenida": {
+    "personajes": {
+      "muneco": { "nombre": "Muñeco de nieve", "retrato": "muneco", "lado": "izquierda", "tono": -9 },
+      "patricia": { "nombre": "Patricia", "retrato": "patricia", "lado": "derecha", "tono": 0 }
+    },
+    "lineas": [
+      { "habla": "muneco", "texto": "¡Hola, Patricia! Llegas justo a tiempo." },
+      { "habla": "patricia", "texto": "¡Hola, muñeco! ¿A tiempo de qué?" },
+      { "habla": "muneco", "texto": "Yo soy el muñeco de nieve del portal de tu casa. Me paso el invierno aquí, vigilando la entrada." },
+      { "habla": "patricia", "texto": "¡Qué bonito está el edificio! ¿Por qué tiene tantas puertas con números?" },
+      { "habla": "muneco", "texto": "Porque es un calendario de adviento: tiene 24 puertas, y detrás de cada una hay una sorpresa." },
+      { "habla": "muneco", "texto": "Cada día de diciembre se abre una nueva: el día 1 la puerta 1, el día 2 la puerta 2... y así hasta el 24. Y todas son un regalo de Miguel." },
+      { "habla": "patricia", "texto": "¿Y si algún día se me pasa?" },
+      { "habla": "muneco", "texto": "No pasa nada: las puertas de los días anteriores se pueden seguir abriendo." },
+      { "habla": "muneco", "texto": "Las que brillan ya se pueden abrir. Las que tienen candado tendrán que esperar a su día." },
+      { "habla": "patricia", "texto": "¿Y cómo llego hasta ellas?" },
+      { "habla": "muneco", "texto": "Muévete con las flechas, sube por la escalera de la derecha y pulsa Espacio (o ABRIR) delante de una puerta." },
+      { "habla": "patricia", "texto": "¡Entendido! Muchas gracias, muñeco." },
+      { "habla": "muneco", "texto": "Si se te olvida algo, vuelve a hablar conmigo. ¡Aquí estaré, sin derretirme!" }
+    ]
+  },
+  "canelones": {
+    "titulo": "Los canelones",
+    "etiqueta": "Extra",
+    "juego": "extra-canelones",
+    "instruccion": "COMETE 30 CANELONES ANTES DE QUE ACABE EL TIEMPO. SI UNO ECHA HUMO ROJO, ESPERA... ¡O TE QUEMARAS!",
+    "derrota": "SOLO {n} CANELONES... ¡Y CON LO RICOS QUE ESTABAN!",
+    "recompensa": "¡30 canelones! Estás como una bola, pero has demostrado estar más que preparada para las comidas de Navidad. Ve haciendo hueco: cada día de diciembre se abre una puerta nueva."
+  },
+  "bocadillo": {
+    "titulo": "El bocadillo kilométrico",
+    "etiqueta": "Extra",
+    "juego": "extra-bocadillo",
+    "instruccion": "CORTA EL BOCADILLO EN 15 RACIONES: PULSA CUANDO UNA MARCA VERDE PASE BAJO EL CUCHILLO. ¡NO CORTES LOS PALILLOS ROJOS!",
+    "derrota": "¡TE HAS QUEDADO SIN BOCADILLOS! CON LO BIEN QUE OLIA...",
+    "recompensa": "¡15 raciones! Hay bocadillo para todo el edificio. Si en Navidad hace falta alguien que corte el pan, ya sabemos a quién llamar."
+  },
+  "dias": [
+    { "dia": 1, "tipo": "minijuego", "titulo": "Descarga el camión", "juego": "dia01-camion", "recompensa": "¡Feliz primer día de diciembre! Cada caja en su sitio: tu casa ya huele a Navidad. Mañana siguen las sorpresas." },
+    { "dia": 2, "tipo": "minijuego", "titulo": "Atrapa copos", "juego": "dia02-copos", "recompensa": "¡Feliz segundo día de diciembre! Has atrapado todos los copos, pero esto no ha hecho más que empezar: todavía quedan muchas pruebas por superar." },
+    { "dia": 3, "tipo": "minijuego", "titulo": "Memory navideño", "juego": "dia03-memory", "recompensa": "¡Feliz tercer día de diciembre! Qué buena memoria tienes… Seguro que te acuerdas de todo lo que hemos vivido juntos." },
+    { "dia": 4, "tipo": "minijuego", "titulo": "Riega la planta", "juego": "dia04-planta", "recompensa": "¡Feliz cuarto día de diciembre! La flor de Pascua ya luce en la ventana de tu cuarto rosa: primer toque navideño." },
+    { "dia": 5, "tipo": "minijuego", "titulo": "Enciende las ventanas", "juego": "dia05-ventanas", "recompensa": "¡Feliz quinto día de diciembre! Todo el edificio brilla gracias a ti. Qué bonita se ve tu casa con todas las luces." },
+    { "dia": 6, "tipo": "minijuego", "titulo": "Sube la escalera", "juego": "dia06-escalera", "recompensa": "¡Feliz sexto día de diciembre! Seis pisos al ritmo de las campanas… Ya conoces tu casa de arriba abajo." },
+    { "dia": 7, "tipo": "minijuego", "titulo": "Muñeco de nieve", "juego": "dia07-muneco", "recompensa": "¡Feliz séptimo día de diciembre! Ya tienes un muñeco de nieve nuevo: se queda en el jardín de casa, tal y como lo has hecho. Cuídalo, que no se derrita." },
+    { "dia": 8, "tipo": "minijuego", "titulo": "Holly y Suri", "juego": "dia08-gato", "recompensa": "¡Feliz octavo día de diciembre! Holly y Suri se han hecho los escondidos, pero ya los has pillado. Seguro que mañana vuelven a colarse donde no deben." },
+    { "dia": 9, "tipo": "minijuego", "titulo": "Chocolate caliente", "juego": "dia09-chocolate", "recompensa": "¡Feliz noveno día de diciembre! Un chocolate con nata y nubes preparado como una auténtica chef. Hoy te toca descansar con una taza bien calentita." },
+    { "dia": 10, "tipo": "minijuego", "titulo": "Adivina la palabra", "juego": "dia10-palabra", "palabra": "NIEVE", "recompensa": "¡Feliz décimo día de diciembre! NIEVE: la palabra más bonita del invierno. Que no falte en estas fiestas… ni los abrazos para entrar en calor." },
+    { "dia": 11, "tipo": "minijuego", "titulo": "Decorar el árbol", "juego": "dia11-arbol", "recompensa": "¡Feliz undécimo día de diciembre! El árbol del portal ha quedado precioso… aunque, ¿no has notado que algo ha temblado? Mañana lo sabremos." },
+    { "dia": 12, "tipo": "minijuego", "titulo": "¡Salva la Navidad!", "juego": "dia12-terremoto", "recompensa": "¡Feliz duodécimo día de diciembre! Menudo susto: el edificio tembló, se vino abajo… y aun así rescataste todos los regalos. La Navidad sigue en pie, ¡y el edificio también!" },
+    { "dia": 13, "tipo": "minijuego", "titulo": "Apila ladrillos", "juego": "dia13-ladrillos", "recompensa": "¡Feliz decimotercer día de diciembre! Doce hiladas sin que se caiga ni una: el muro para la guerra de bolas de nieve ya está listo." },
+    { "dia": 14, "tipo": "minijuego", "titulo": "Arregla las tuberías", "juego": "dia14-tuberias", "recompensa": "¡Feliz decimocuarto día de diciembre! Las tuberías de casa tenían sus manías, pero ya no se te resisten. Fontanera oficial de la casa: puesto ganado." },
+    { "dia": 15, "tipo": "minijuego", "titulo": "Pinta la fachada", "juego": "dia15-fachada", "recompensa": "¡Feliz decimoquinto día de diciembre! La fachada luce recién pintada para las fiestas. Ni la lluvia ha podido contigo." },
+    { "dia": 16, "tipo": "minijuego", "titulo": "Puzzle deslizante", "juego": "dia16-puzle", "imagen": "fotos/patricia.jpg", "recompensa": "¡Feliz decimosexto día de diciembre! Con el temblor, una foto tuya se hizo pedazos… pero ya está entera otra vez, como nueva. Qué guapa." },
+    { "dia": 17, "tipo": "minijuego", "titulo": "Esquiva bolas de nieve", "juego": "dia17-bolas", "recompensa": "¡Feliz decimoséptimo día de diciembre! Sobreviviste a la guerra de bolas del barrio. Eres toda una campeona." },
+    { "dia": 18, "tipo": "minijuego", "titulo": "Cables de la luz", "juego": "dia18-cables", "recompensa": "¡Feliz decimoctavo día de diciembre! Las luces de Navidad ya están conectadas: esta noche brilla el edificio entero." },
+    { "dia": 19, "tipo": "minijuego", "titulo": "Bolos de nieve", "juego": "dia19-bolos", "recompensa": "¡Feliz decimonoveno día de diciembre! Diez muñecos de nieve por los suelos… Tranquila, que mañana los ponemos otra vez de pie." },
+    { "dia": 20, "tipo": "minijuego", "titulo": "Sopa de letras", "juego": "dia20-sopa", "palabras": ["NAVIDAD", "NIEVE", "REGALO", "ESTRELLA", "ABRAZO", "TURRON"], "recompensa": "¡Feliz vigésimo día de diciembre! Seis palabras navideñas escondidas entre tantas letras… y no se te ha escapado ni una. ¡Qué ojo tienes!" },
+    { "dia": 21, "tipo": "minijuego", "titulo": "Trineo por la cuesta", "juego": "dia21-trineo", "recompensa": "¡Feliz vigesimoprimer día de diciembre! Doce regalos rescatados cuesta abajo… y ni un rasguño (bueno, casi)." },
+    { "dia": 22, "tipo": "minijuego", "titulo": "Reparte los regalos", "juego": "dia22-regalos", "recompensa": "¡Feliz vigesimosegundo día de diciembre! Puntería de Papá Noel: cinco regalos por la chimenea." },
+    { "dia": 23, "tipo": "minijuego", "titulo": "La estrella del tejado", "juego": "dia23-estrella", "saludos": ["¡BUENAS NOCHES, PATRICIA!", "¡QUÉ ESTRELLA TAN BONITA!", "¡MENOS MAL QUE SALVASTE LA NAVIDAD!", "¡YA QUEDA POCO PARA NAVIDAD!", "¡FELICES FIESTAS! ¡MIAU!", "¡SUBE, QUE EL TEJADO TE ESPERA!"], "recompensa": "¡Feliz vigesimotercer día de diciembre! La estrella ya brilla en lo alto del edificio. Mañana… la última puerta." },
+    { "dia": 24, "tipo": "minijuego", "titulo": "¡Feliz Nochebuena!", "juego": "dia24-persecucion", "autor": "Miguel", "dialogoFinal": ["¡Vale, vale! Me has pillado…", "No era un ladrón de verdad: soy Miguel, y solo quería regalarte una última aventura antes de Nochebuena.", "Los regalos siempre fueron para ti. ¡Feliz Navidad, Patricia!"], "recompensa": "¡Te quiero mucho! ¡Feliz Navidad!", "foto": "fotos/corazon.svg", "sinCompletado": true}
+  ]
+}
