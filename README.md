@@ -68,6 +68,9 @@ Se carga solo al entrar en esa puerta.
 
 El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll.
 
+## Página de regalo
+`regalo.html` es una página aparte (el enlace que se manda a Patricia): una caja de regalo que se abre al tocarla (o con Espacio/Enter), con confeti, y un botón que lleva al calendario. Todo el dibujo depende solo de dos tiempos, así que `regalo.html?fotograma=T&abierto=A` dibuja un instante fijo (así se generó el GIF del correo).
+
 ## Detalles escondidos
 - El cartel «CASA DE LOS CA-CAS» del tejado (apellido familiar de Patricia) se dibuja en `crearFondo` de `js/edificio.js`; el día 23 los CA-CAS también salen en un saludo y en la recompensa (`dias.json`).
 
