@@ -1,5 +1,5 @@
 'use strict';
-/* Día 19 — Bolos de nieve.
+/* Día 19 — Hockey en la nieve (antes, bolos de nieve): Patricia golpea la bola con su stick.
    Pista de nieve vista desde arriba, con 10 muñequitos de nieve en triángulo al fondo. En cada tirada:
    primero la flecha oscila (← → mueven la bola por la línea de salida) y se fija la dirección con Espacio o
    tocando; después oscila la barra de fuerza y se fija igual. La bola rueda (y engorda con la nieve), los
@@ -174,7 +174,7 @@ window.JUEGOS['dia19-bolos'] = {
       for (let k = 0; k < 7; k++) { const fx = CALLE[0] + 13 + k * 12, fy = 128; r(ctx, C.verde, fx, fy, 2, 2); r(ctx, C.verde, fx - 1, fy + 2, 4, 1); }   // marcas de puntería
       // cartel de madera al fondo
       r(ctx, C.maderaOsc, CENTRO - 26, 2, 52, 14); r(ctx, C.madera, CENTRO - 25, 3, 50, 12);
-      texto(ctx, 'BOLOS', CENTRO, 6, C.crema, { centro: true });
+      texto(ctx, 'HOCKEY', CENTRO, 6, C.crema, { centro: true });
       // huella de la bola
       for (const p of rastro) r(ctx, '#cdd8ea', p.x - 1, p.y, 3, 2);
       // muñecos (de arriba abajo para que se tapen bien)
@@ -197,6 +197,14 @@ window.JUEGOS['dia19-bolos'] = {
       }
       // la chica detrás de la línea
       Sprites.personaje(ctx, Math.round(fase === 'rodando' ? bolaX : bolaX) + 10, SALIDA_Y + 30, -1, 'idle', t);
+      // el stick de hockey: se echa hacia atrás al apuntar y golpea al lanzar (azul marino y amarillo, los colores del club)
+      {
+        const golpe = fase === 'rodando' && bola && bola.y > SALIDA_Y - 16, hx = Math.round(bolaX) + 7, hy = SALIDA_Y + 20;
+        ctx.save(); ctx.lineWidth = 2; ctx.strokeStyle = '#e8e8f0';
+        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(Math.round(bolaX) + (golpe ? -3 : 3), SALIDA_Y + (golpe ? 8 : 16)); ctx.stroke(); ctx.restore();
+        const sx = Math.round(bolaX) + (golpe ? -8 : 0), sy = SALIDA_Y + (golpe ? 7 : 15);
+        r(ctx, '#1f2f6b', sx, sy, 7, 3); r(ctx, '#f2e24c', sx + 3, sy, 1, 3); r(ctx, '#f2e24c', hx - 1, hy - 3, 2, 3);
+      }
       // flecha de dirección y barra de fuerza
       if (fase === 'apuntar' || fase === 'fuerza') {
         const largo = fase === 'fuerza' ? 18 + potencia * 30 : 34;
@@ -230,9 +238,9 @@ window.JUEGOS['dia19-bolos'] = {
       bolos: bolos.filter((b) => !b.caido).map((b) => ({ x: b.x, y: b.y })), salidaY: SALIDA_Y });
 
     return Comun.crearJuego(contenedor, alTerminar, {
-      titulo: 'BOLOS DE NIEVE',
+      titulo: 'HOCKEY EN LA NIEVE',
       flechas: ['izquierda', 'derecha'],
-      instruccion: `CONSIGUE ${META} PUNTOS EN 5 RONDAS DE 2 TIROS: 1 POR MUÑECO, +5 POR PLENO, +2 POR SEMIPLENO. ¡OJO CON LOS NIÑOS EN TRINEO! LA FLECHA SE MUEVE: ESPACIO (O TOCA) FIJA LA DIRECCIÓN Y LUEGO LA FUERZA. ← → MUEVEN LA BOLA.`,
+      instruccion: `GOLPEA LA BOLA CON TU STICK Y TUMBA A LOS MUÑECOS. CONSIGUE ${META} PUNTOS EN 5 RONDAS DE 2 TIROS: 1 POR MUÑECO, +5 POR PLENO, +2 POR SEMIPLENO. ¡OJO CON LOS NIÑOS EN TRINEO! LA FLECHA SE MUEVE: ESPACIO (O TOCA) FIJA LA DIRECCIÓN Y LUEGO LA FUERZA. ← → MUEVEN LA BOLA.`,
       pantallaCompleta: true,
       musica: 'bolos',
       reiniciar,
