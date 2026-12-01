@@ -1,7 +1,7 @@
 'use strict';
 /* Día 23 — La estrella del tejado.
    El edificio por dentro, en corte: la chica lleva la estrella y sube planta a planta por las escaleras
-   (en zigzag) hasta el tejado, donde la coloca. En cada rellano hay un vecino que la saluda al pasar
+   (en zigzag) hasta el tejado, donde la coloca. En cada rellano hay alguien (una vecina y la familia) que la saluda al pasar
    (los saludos salen de dias.json, campo "saludos"). ← → para andar (también por la escalera),
    ↑ siempre avanza y ↓ retrocede; con el dedo, mantener pulsado por encima de ella para subir. No se puede perder. */
 window.JUEGOS = window.JUEGOS || {};
@@ -373,7 +373,7 @@ window.JUEGOS['dia23-estrella'] = {
       }
       if (charla) return;                                                // durante la charla, sin marcadores encima
       const planta = Math.min(PISOS, Math.max(0, Math.floor((FY(0) - jug.y + 2) / AP)));
-      const t1 = planta >= PISOS ? 'TEJADO' : `PLANTA ${planta}`, t2 = `VECINOS ${saludados}/${PISOS}`;
+      const t1 = planta >= PISOS ? 'TEJADO' : `PLANTA ${planta}`, t2 = `SALUDOS ${saludados}/${PISOS}`;
       const w1 = Comun.medir(t1, e) + 8, w2 = Comun.medir(t2, e) + 8, hc = Comun.altoTexto(e) + 8;
       const enFila = 6 + w1 + 10 + w2 <= api.ancho - api.margenDerecho;
       Comun.caja(ctx, 6, 6, w1, hc); texto(ctx, t1, 10, 10, C.oroClaro, { escala: e });
@@ -390,7 +390,7 @@ window.JUEGOS['dia23-estrella'] = {
     return Comun.crearJuego(contenedor, alTerminar, {
       titulo: 'LA ESTRELLA DEL TEJADO',
       flechas: ['arriba', 'izquierda', 'derecha', 'abajo'],
-      instruccion: 'SUBE POR LAS ESCALERAS DEL EDIFICIO HASTA EL TEJADO Y COLOCA LA ESTRELLA. LOS VECINOS TE SALUDARÁN AL PASAR... ¿O NO SON SOLO VECINOS? ← → PARA ANDAR, ↑ PARA SEGUIR SUBIENDO.',
+      instruccion: 'SUBE POR LAS ESCALERAS DEL EDIFICIO HASTA EL TEJADO Y COLOCA LA ESTRELLA. TE SALUDARÁN AL PASAR... ¿QUIÉNES SERÁN? ← → PARA ANDAR, ↑ PARA SEGUIR SUBIENDO.',
       sinDerrota: true,
       pantallaCompleta: true,
       musica: 'estrella',
