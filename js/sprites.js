@@ -379,7 +379,7 @@ const Sprites = (() => {
     // El autor del calendario: con el disfraz verde sin máscara, y con la máscara puesta (día 24)
     autor: {
       paleta: {
-        b: '#88683e', c: '#aa8856', d: '#60482a', e: '#f2ccb4', f: '#60462a', g: '#c49278', h: '#d6a890',
+        b: '#4a2f1c', c: '#6e4e32', d: '#2e1d12', e: '#f2ccb4', f: '#60462a', g: '#c49278', h: '#d6a890',
         i: '#3c2418', j: '#ffffff', k: '#ecb2a2', l: '#b27066', m: '#c48074', u: '#4f9a3c', v: '#6fb84c',
         w: '#2f6b2a', x: '#c8383f', y: '#9c2630', z: '#f4f8ff'
       },
@@ -387,12 +387,12 @@ const Sprites = (() => {
         '................................', '................................', '................................',
         '................................', '................................', '................................',
         '................................', '................................', '................................',
-        '...........bbcccbbbbd...........', '.........bbcccccbbbbbdd.........', '........bbbcccccbbbbbbdd........',
-        '.......bbbbbccccbbbbbbbdd.......', '......bbbbbbbcccbbbbbbbbdd......', '......bbcbbbbcbbbbbbcbbbdd......',
+        '.......bb.bbcbbbcbb.bd..........', '......bbcbbcccccbbbcbbbd........', '.....bbbcbbcccccbbbbbbbbdd......',
+        '.....bbbbbbbccccbbbbbbbbdd......', '......bbbbbbbcccbbbbbbbbdd......', '......bbcbbbbcbbbbbbcbbbdd......',
         '......bbbbeeeebbbbbbbbbbdd......', '......bbeeeeeeeeebbbbbbbdd......', '......bbeeeeeeeeeeeebbbbdd......',
         '......bbeffffeeeeeffffebdd......', '......beeeggeeeeeeeggeeedd......', '......heeeijeeeeeeeijeeeeh......',
         '......heeeiieeeeeeeiieeeeh......', '......heeeeeeeeeheeeeeeeeh......', '......hekeeeeeeeeeeeeeekeh......',
-        '.......eeeeeeeheheeeeeee........', '.......eeeeeeeeeeeeeeeee........', '.......eeeeeelmmmleeeeee........',
+        '.......eeeeeeeheheeeeeee........', '.......eeeeeiiiiiiieeeee........', '.......eeeeeelmmmleeeeee........',
         '.......eeeeeeeeeeeeeeeee........', '........heeeeeeeeeeeeeh.........', '.........hheeeeeeeeehh..........',
         '...........heeeeeeeeh...........', '......uuuvuxxheeeehxxuuvww......', '....uvuuuuuxxxxzzxxxxuuuuuww....',
         '...uuuuuvuuxxxxzzxxxxuvuuuwuw...', '..uuvuuuuuuxxxxzzxxxyuuuuwwu....', '..uuuuuvuuuxxxxzzxxxyvuuuwwu....',

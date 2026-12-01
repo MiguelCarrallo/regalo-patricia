@@ -253,11 +253,11 @@ window.JUEGOS['dia24-persecucion'] = {
       else { const a = frame === 0 ? -1 : frame === 2 ? 1 : 0; R(C.rojoOsc, 8 + a, 13 + b, 2, 5); R(C.nieve, 8 + a, 17 + b, 2, 1); R('#4f9a3c', 8 + a, 18 + b, 2, 2); }
       // cuello de pelo verde (el disfraz)
       R('#4f9a3c', 5, 11 + b, 7, 2); R('#6fb84c', 6, 11 + b, 1, 1); R('#6fb84c', 9, 12 + b, 1, 1);
-      // cabeza de verdad (debajo de la máscara): pelo castaño y cara
+      // cabeza de verdad (debajo de la máscara): pelo castaño rizado, bigote y cara
       if (mascara < 1) {
         R('#f2ccb4', 6, 4 + b, 7, 7); R('#d6a890', 6, 10 + b, 7, 1);
-        R('#88683e', 5, 1 + b, 8, 3); R('#aa8856', 7, 1 + b, 3, 1); R('#88683e', 5, 4 + b, 2, 4); R('#60482a', 12, 2 + b, 1, 3);
-        R('#88683e', 7, 4 + b, 5, 1);
+        R('#4a2f1c', 5, 1 + b, 8, 3); R('#6e4e32', 7, 1 + b, 3, 1); R('#4a2f1c', 5, 4 + b, 2, 4); R('#2e1d12', 12, 2 + b, 1, 3);
+        R('#4a2f1c', 7, 4 + b, 5, 1); R('#4a2f1c', 6, 0 + b, 2, 1); R('#4a2f1c', 10, 0 + b, 2, 1); R('#2e1d12', 8, 9 + b, 3, 1);   // rizos y bigote
         R('#3c2418', 10, 6 + b, 1, 2); R('#60462a', 9, 5 + b, 3, 1); R('#ecb2a2', 8, 8 + b, 2, 1); R('#b27066', 11, 9 + b, 1, 1);
       }
       // la máscara del Grinch (cara verde, ojos amarillos, sonrisa y gorro); al quitársela, sube y se aparta
