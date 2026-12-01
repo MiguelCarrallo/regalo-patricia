@@ -153,11 +153,8 @@ window.JUEGOS['dia23-estrella'] = {
     // Mascotas de la familia (Lambin, Holly, Suri y las tres tortugas), a los pies de cada uno
     function mascota(ctx, tipo, x, y, mira, t) {
       const R = (c, a, b, w, h) => r(ctx, c, x + mira * a - (mira < 0 ? w : 0), y + b, w, h);
-      if (tipo === 'lambin') {                                                              // perra
-        R('#d6a066', -7, -9, 12, 6); R('#b9803a', -7, -9, 12, 1); R('#d6a066', -6, -3, 2, 3); R('#d6a066', 1, -3, 2, 3);
-        R('#d6a066', 4, -14, 6, 6); R('#8a5a24', 4, -14, 2, 4); R(C.tinta, 8, -12, 1, 1); R(C.tinta, 10, -10, 1, 1);
-        R('#ff8a2a', 4, -9, 4, 1);                                                      // collar luminoso
-        R('#d6a066', -9, -12 + (Math.floor(t * 4) % 2), 2, 5);
+      if (tipo === 'lambin') {                                                              // perra (el mismo dibujo que en los demás juegos)
+        Comun.mascota(ctx, 'lambin', x, y, mira, t, 'quieta');
       } else if (tipo === 'holly' || tipo === 'suri') {                                  // gatos
         const c = tipo === 'holly' ? '#8a6a45' : '#f4f4f8';
         R(c, -5, -6, 9, 5); R(c, 2, -10, 5, 5); R(c, 2, -11, 1, 1); R(c, 6, -11, 1, 1);
@@ -205,7 +202,7 @@ window.JUEGOS['dia23-estrella'] = {
       }
       ctx.restore();
       const MASCOTA = { yago: 'lambin', maria: 'holly', javi: 'suri', pablito: 'tortugas' }[v.familia];
-      if (MASCOTA) mascota(ctx, MASCOTA, x - mira * 16, y, mira, t);
+      if (MASCOTA) mascota(ctx, MASCOTA, x - mira * (MASCOTA === 'lambin' ? 34 : 16), y, mira, t);
       if (v.saludado && v.t <= 0) {                                                      // corazón cuando ya han hablado
         const hy = y - 40 - Math.floor(t * 2) % 2;
         r(ctx, C.rojoClaro, x - 3, hy, 2, 2); r(ctx, C.rojoClaro, x + 1, hy, 2, 2); r(ctx, C.rojoClaro, x - 3, hy + 1, 6, 2); r(ctx, C.rojoClaro, x - 2, hy + 3, 4, 1); r(ctx, C.rojoClaro, x - 1, hy + 4, 2, 1);
