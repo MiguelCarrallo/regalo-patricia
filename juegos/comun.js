@@ -379,7 +379,13 @@ const Comun = (() => {
      tipo: 'lambin' (la perra), 'holly' (gata atigrada), 'suri' (gata blanca).
      (x, y) = los pies; mira = 1 derecha / -1 izquierda; t = segundos (para animar).
      pose: 'quieta' | 'andar' | 'olfatear' y 'peluche' (perra: hocico abajo / jugando con su peluche) | 'dormida' (gatas). */
-  function mascota(ctx, tipo, x, y, mira, t, pose) {
+  function mascota(ctx, tipo, x, y, mira, t, pose, esc) {
+    if (esc && esc !== 1) {                                                          // esc: tamaño (2 = el doble)
+      ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(esc, esc);
+      mascota(ctx, tipo, 0, 0, mira, t, pose);
+      ctx.restore();
+      return;
+    }
     pose = pose || 'quieta';
     mira = mira < 0 ? -1 : 1;
     const R = (c, a, b, w, h) => {

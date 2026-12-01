@@ -246,8 +246,8 @@ window.JUEGOS['dia11-arbol'] = {
       ctx.translate(d.x0, d.y0);
       ctx.scale(d.K, d.K);
       ctx.drawImage(fondo || (fondo = crearFondo()), 0, 0);
-      Comun.mascota(ctx, 'suri', 104, 226, 1, t, 'quieta');                       // Suri mira el árbol y Holly duerme al otro lado
-      Comun.mascota(ctx, 'holly', 272, 227, -1, t, 'dormida');
+      Comun.mascota(ctx, 'suri', 104, 228, 1, t, 'quieta', 2);                       // Suri mira el árbol y Holly duerme al otro lado
+      Comun.mascota(ctx, 'holly', 268, 228, -1, t, 'dormida', 2);
       // el modelo: su título y sus adornos (pequeños)
       texto(ctx, 'MODELO', MODELO.x + Math.floor(MODELO.w / 2), MODELO.y + 5, C.oroClaro, { centro: true });
       modelo.forEach((a, h) => { if (a !== null) { const [x, y] = enModelo(HUECOS[h]); adorno(ctx, ADORNOS[a], x, y, t, 1); } });
