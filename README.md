@@ -21,6 +21,18 @@ y abre <http://localhost:8000/>.
 ### Simular la fecha
 Añade `?debug=1&dia=N` a la URL, por ejemplo `http://localhost:8000/?debug=1&dia=12` (con `dia=0` simulas antes de diciembre). En modo debug el progreso se guarda aparte. Con `&abrir=N` se abre esa puerta nada más cargar, para probar su contenido.
 
+## Juegos extra (fuera de las 24 puertas)
+Se pueden jugar siempre, también antes de diciembre. Su contenido está en `dias.json` (claves `canelones`, `bocadillo`, `parque`, `agility`) y se abren con `Dias.abrirExtra(nombre)`.
+
+| extra | dónde está |
+|-------|-----------|
+| Canelones | en la calle |
+| Bocadillo kilométrico | en la ventanilla de la planta baja |
+| El parque de Lambin | easter egg: en la planta baja, andar a la izquierda más allá del muñeco de nieve |
+| Circuito de agility | easter egg dentro del parque: seguir andando contra el borde derecho (cartel «AGILITY») |
+
+Cómo funciona cada uno está en `MINIJUEGOS.md`.
+
 ## Contenido (`dias.json`)
 Cada día tiene `dia`, `tipo`, `titulo` y según el tipo:
 
@@ -52,3 +64,6 @@ Se carga solo al entrar en esa puerta.
 4. Tras un minuto estará en `https://<usuario>.github.io/<repositorio>/`.
 
 El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll.
+
+## Créditos
+Este calendario está adaptado del proyecto original **calendario-adviento** de Diego Porras Arce: <https://github.com/diegoporrasarce/calendario-adviento>. De él salen la idea, el estilo de píxel gordo y la estructura del edificio con sus 24 puertas; los textos, las fotos, los personajes y los minijuegos de esta versión se han hecho para Patricia.

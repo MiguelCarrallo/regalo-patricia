@@ -1,5 +1,7 @@
 # Minijuegos del calendario
 
+> Adaptado del proyecto original [calendario-adviento](https://github.com/diegoporrasarce/calendario-adviento) de Diego Porras Arce.
+
 Fuente de verdad de los minijuegos de los días 1 a 24. Si el código contradice este archivo, manda este archivo.
 Se añaden de uno en uno, en orden de fecha (cada uno solo tiene que estar listo el día de su puerta).
 
