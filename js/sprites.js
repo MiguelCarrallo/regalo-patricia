@@ -446,7 +446,7 @@ const Sprites = (() => {
     maria: {
       paleta: {
         a: '#ededf3', b: '#c7c9d3', c: '#c83d3d', d: '#8e2a29', e: '#df574e', f: '#e7dcbe', g: '#c3b691',
-        h: '#b98a4e', i: '#d3a96a', j: '#8a6030', k: '#f1c6a7', l: '#ffffff', m: '#e89c8f', n: '#c7856a',
+        h: '#d9b46a', i: '#ecd08e', j: '#a98040', k: '#f1c6a7', l: '#ffffff', m: '#e89c8f', n: '#c7856a',
         o: '#d4a181', p: '#b15d5c', q: '#f9eddb', r: '#e1b13f', s: '#f9d079', t: '#af8127', u: '#2d3a68',
         v: '#20274e'
       },
@@ -493,9 +493,9 @@ const Sprites = (() => {
     },
     ono: {
       paleta: {
-        a: '#60483b', b: '#8f7c5e', c: '#3f362a', d: '#edc1a0', e: '#241915', f: '#b57663', g: '#cfa285',
-        h: '#422219', i: '#fcfff9', j: '#c28063', k: '#282a31', l: '#98969e', m: '#e9a18d', n: '#686f3f',
-        o: '#888557', p: '#4b512a', q: '#c5a750', r: '#363915'
+        a: '#4a3022', b: '#6a4a34', c: '#2e1d14', d: '#edc1a0', e: '#241915', f: '#e4b494', g: '#e8bfa0',
+        h: '#422219', i: '#fcfff9', j: '#e4b494', k: '#282a31', l: '#98969e', m: '#e9a18d', n: '#7a2432',
+        o: '#a03a4a', p: '#5a1824', q: '#c5a750', r: '#401018'
       },
       filas: [
         '................................', '................................', '................................',
@@ -517,8 +517,8 @@ const Sprites = (() => {
   };
 
   // Hermanos de Patricia: misma cara que Ono, con otro pelo
-  RETRATOS.javi = { filas: RETRATOS.ono.filas, paleta: { ...RETRATOS.ono.paleta, a: '#2b211a', b: '#4a3a2e', c: '#1a1410', n: '#1f2f6b', o: '#f4f8ff', p: '#16224f', r: '#101a40', j: '#e4b494', g: '#e8bfa0', f: '#e4b494' } };
-  RETRATOS.pablito = { filas: RETRATOS.ono.filas, paleta: { ...RETRATOS.ono.paleta, a: '#d9b45a', b: '#ecd08a', c: '#a98a3a', n: '#c83c3c', o: '#f4f8ff', p: '#8e2a2a', r: '#6a1f1f', j: '#e4b494', g: '#e8bfa0', f: '#e4b494' } };
+  RETRATOS.javi = { filas: RETRATOS.ono.filas, paleta: { ...RETRATOS.ono.paleta, a: '#d99a5a', b: '#ecbd7e', c: '#a56e36', n: '#1f2f6b', o: '#f4f8ff', p: '#16224f', r: '#101a40' } };
+  RETRATOS.pablito = { filas: RETRATOS.ono.filas, paleta: { ...RETRATOS.ono.paleta, a: '#6a4a30', b: '#8a6642', c: '#3e2a1c', n: '#6a3e86', o: '#f4f8ff', p: '#4a2a62', r: '#33194a' } };
 
   /* ---------- Mesa de los canelones (juego extra, en la calle). (x, y) = centro de las patas en el suelo ---------- */
   function mesaCanelones(ctx, x, y, t) {

@@ -48,7 +48,7 @@ window.JUEGOS['dia23-estrella'] = {
       javi: [['javi', '¡Hombre, la dueña de la casa! Llegas justo a tiempo.'], ['patricia', '¡¿Javi?! ¿Tú qué haces aquí?'], ['javi', 'Suri me ha arrastrado hasta aquí, ya ves. Sigue subiendo, que no he venido solo.']],
       ono: [['ono', '¿Qué pasa, hermana? ¿Pensabas que te librabas de mí en Navidad?'], ['patricia', '¡¿Ono?! ¿Tú también estás aquí?'], ['ono', '¡Claro! No me perdería la Nochebuena en casa. ¡Corre, que te esperan arriba!']],
       maria: [['maria', '¡Sorpresa, Patricia!'], ['patricia', '¡¿Mamá?! ¿Pero qué haces tú aquí?'], ['maria', '¡Hemos venido a pasar la Nochebuena contigo! Hasta Holly ha querido subir. Sigue, que falta poco.']],
-      yago: [['yago', '¡Ho, ho, ho! ¿A quién buscas, hija?'], ['patricia', '¡¿Papá?! ¡Pero si vas vestido de Papá Noel!'], ['yago', '¡Esta noche me toca a mí! Gin y yo te esperamos. Venga, que la estrella te espera en el tejado.']]
+      yago: [['yago', '¡Ho, ho, ho! ¿A quién buscas, hija?'], ['patricia', '¡¿Papá?! ¡Pero si vas vestido de Papá Noel!'], ['yago', '¡Esta noche me toca a mí! Lambin y yo te esperamos. Venga, que la estrella te espera en el tejado.']]
     };
     // en dias.json se pueden cambiar: "familia": { "cristina": [["cristina", "..."], ["patricia", "..."]], ... }
     const CHARLAS = {};
@@ -150,15 +150,16 @@ window.JUEGOS['dia23-estrella'] = {
     }
 
 
-    // Mascotas de la familia (Gin, Holly, Suri y las tres tortugas), a los pies de cada uno
+    // Mascotas de la familia (Lambin, Holly, Suri y las tres tortugas), a los pies de cada uno
     function mascota(ctx, tipo, x, y, mira, t) {
       const R = (c, a, b, w, h) => r(ctx, c, x + mira * a - (mira < 0 ? w : 0), y + b, w, h);
-      if (tipo === 'gin') {                                                              // perra
-        R('#d9a04a', -7, -9, 12, 6); R('#b9803a', -7, -9, 12, 1); R('#d9a04a', -6, -3, 2, 3); R('#d9a04a', 1, -3, 2, 3);
-        R('#d9a04a', 4, -14, 6, 6); R('#8a5a24', 4, -14, 2, 4); R(C.tinta, 8, -12, 1, 1); R(C.tinta, 10, -10, 1, 1);
-        R('#d9a04a', -9, -12 + (Math.floor(t * 4) % 2), 2, 5);
+      if (tipo === 'lambin') {                                                              // perra
+        R('#d6a066', -7, -9, 12, 6); R('#b9803a', -7, -9, 12, 1); R('#d6a066', -6, -3, 2, 3); R('#d6a066', 1, -3, 2, 3);
+        R('#d6a066', 4, -14, 6, 6); R('#8a5a24', 4, -14, 2, 4); R(C.tinta, 8, -12, 1, 1); R(C.tinta, 10, -10, 1, 1);
+        R('#ff8a2a', 4, -9, 4, 1);                                                      // collar luminoso
+        R('#d6a066', -9, -12 + (Math.floor(t * 4) % 2), 2, 5);
       } else if (tipo === 'holly' || tipo === 'suri') {                                  // gatos
-        const c = tipo === 'holly' ? '#3a3a44' : '#e8b068';
+        const c = tipo === 'holly' ? '#8a6a45' : '#e8b068';
         R(c, -5, -6, 9, 5); R(c, 2, -10, 5, 5); R(c, 2, -11, 1, 1); R(c, 6, -11, 1, 1);
         R(C.oroClaro, 3, -9, 1, 1); R(C.oroClaro, 5, -9, 1, 1); R(c, -7, -10 + (Math.floor(t * 2) % 2), 1, 5);
       } else if (tipo === 'tortugas') {                                                  // tres tortugas en fila
@@ -177,10 +178,10 @@ window.JUEGOS['dia23-estrella'] = {
       const RAYAS = ['#1f2f6b', '#f4f8ff'];
       R(C.tinta, -4, -6, 3, 6); R(C.tinta, 1, -6, 3, 6);                                   // piernas
       if (v.familia === 'ono') {                                                         // chaqueta militar verde
-        R('#5c6b34', -5, -17, 10, 12); R('#4a5628', -5, -17, 2, 12); R('#7a8a48', -3, -13, 3, 2); R('#7a8a48', 1, -13, 3, 2); R(C.oro, 0, -16, 1, 1); R(C.oro, 0, -12, 1, 1); R(C.oro, 0, -9, 1, 1);
-        R('#5c6b34', 5, saluda ? -27 : -16, 2, saluda ? 10 : 8); R(C.piel, 5, saluda ? -29 : -8, 2, 2);
+        R('#7a2432', -5, -17, 10, 12); R('#5a1824', -5, -17, 2, 12); R('#9a3444', -3, -13, 3, 2); R('#9a3444', 1, -13, 3, 2); R(C.oro, 0, -16, 1, 1); R(C.oro, 0, -12, 1, 1); R(C.oro, 0, -9, 1, 1);
+        R('#7a2432', 5, saluda ? -27 : -16, 2, saluda ? 10 : 8); R(C.piel, 5, saluda ? -29 : -8, 2, 2);
       } else {                                                                            // jersey de rayas marineras y bufanda
-        const bufanda = v.familia === 'maria' ? '#d9a62c' : v.familia === 'yago' ? '#9c2630' : v.familia === 'javi' ? '#2f7a50' : '#e03a44';
+        const bufanda = v.familia === 'maria' ? '#d9a62c' : v.familia === 'yago' ? '#9c2630' : v.familia === 'javi' ? '#2f7a50' : '#6a3e86';
       for (let k = 0; k < 6; k++) R(RAYAS[k % 2], -5, -17 + k * 2, 10, 2);
         R(bufanda, -5, -18, 10, 2); R(bufanda, -4, -16, 2, 5);
         R(RAYAS[0], 5, saluda ? -27 : -16, 2, saluda ? 10 : 8); R(C.piel, 5, saluda ? -29 : -8, 2, 2);
@@ -188,23 +189,22 @@ window.JUEGOS['dia23-estrella'] = {
       R(C.piel, -4, -26, 8, 8);                                                           // cara
       R(C.tinta, 1, -23, 1, 1); R(C.tinta, 3, -23, 1, 1); R('#e88a8a', -2, -21, 2, 1);
       if (v.familia === 'maria') {                                                    // melena castaña y gorro de Navidad
-        R('#7a4a2a', -5, -26, 3, 10); R('#7a4a2a', -4, -27, 8, 2); R('#7a4a2a', 3, -26, 2, 2);
+        R('#d9b46a', -5, -26, 3, 10); R('#d9b46a', -4, -27, 8, 2); R('#d9b46a', 3, -26, 2, 2);
         R(C.rojo, -4, -31, 8, 4); R(C.rojo, -1, -33, 4, 2); R('#e8dcc0', -5, -28, 10, 2); R(C.blanco, 2, -35, 3, 3);
         R('#2b1a14', 1, -20, 3, 1);
       } else if (v.familia === 'yago') {                                              // barba gris y gorro de Navidad
         R('#c9c6c0', -4, -21, 8, 4); R('#c9c6c0', -4, -24, 1, 3); R('#9a958e', -1, -19, 3, 1); R('#2b1a14', 0, -21, 3, 1);
         R(C.rojo, -4, -31, 8, 4); R(C.rojo, -1, -33, 4, 2); R('#e8dcc0', -5, -28, 10, 2); R(C.blanco, 2, -35, 3, 3);
       } else if (v.familia === 'javi') {                                                  // pelo corto oscuro
-        R('#2b211a', -4, -27, 8, 3); R('#2b211a', -5, -25, 2, 3); R('#4a3a2e', -2, -28, 3, 1);
+        R('#d99a5a', -4, -27, 8, 3); R('#d99a5a', -5, -25, 2, 3); R('#ecbd7e', -2, -28, 3, 1);
       } else if (v.familia === 'pablito') {                                               // rubio y con gorro de Navidad
-        R('#dcae52', -5, -26, 2, 5); R('#dcae52', -4, -27, 8, 2);
+        R('#6a4a30', -5, -26, 2, 5); R('#6a4a30', -4, -27, 8, 2);
         R(C.rojo, -4, -32, 8, 4); R(C.rojo, -1, -34, 4, 2); R('#e8dcc0', -5, -29, 10, 2); R(C.blanco, 2, -36, 3, 3);
       } else {                                                                            // pelo corto y barba de unos días
-        R('#5b493b', -4, -27, 8, 2); R('#947764', -2, -27, 1, 1); R('#947764', 1, -27, 1, 1); R('#5b493b', -4, -25, 1, 2);
-        for (let k = 0; k < 4; k++) R('#b99a80', -3 + k * 2, -20 + (k % 2), 1, 1);
+        R('#4a3022', -4, -27, 8, 2); R('#6a4a34', -2, -27, 1, 1); R('#6a4a34', 1, -27, 1, 1); R('#4a3022', -4, -25, 1, 2);
       }
       ctx.restore();
-      const MASCOTA = { yago: 'gin', maria: 'holly', javi: 'suri', pablito: 'tortugas' }[v.familia];
+      const MASCOTA = { yago: 'lambin', maria: 'holly', javi: 'suri', pablito: 'tortugas' }[v.familia];
       if (MASCOTA) mascota(ctx, MASCOTA, x - mira * 16, y, mira, t);
       if (v.saludado && v.t <= 0) {                                                      // corazón cuando ya han hablado
         const hy = y - 40 - Math.floor(t * 2) % 2;

@@ -103,11 +103,11 @@ window.JUEGOS['dia08-gato'] = {
     const r = (ctx, c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
 
     function cabezaGato(ctx, x, y) {                                       // (x, y) = centro de la cara
-      r(ctx, '#e08a3a', x - 6, y - 4, 13, 9); r(ctx, '#e08a3a', x - 5, y + 5, 11, 1);
-      r(ctx, '#e08a3a', x - 6, y - 7, 3, 3); r(ctx, '#e08a3a', x + 4, y - 7, 3, 3);       // orejas
-      r(ctx, '#f6b77a', x - 5, y - 6, 1, 2); r(ctx, '#f6b77a', x + 5, y - 6, 1, 2);
-      r(ctx, '#b0602a', x - 2, y - 4, 1, 3); r(ctx, '#b0602a', x + 2, y - 4, 1, 3);       // rayas
-      r(ctx, '#3fbf5a', x - 4, y - 1, 2, 2); r(ctx, '#3fbf5a', x + 3, y - 1, 2, 2);        // ojos
+      r(ctx, '#8a6a45', x - 6, y - 4, 13, 9); r(ctx, '#8a6a45', x - 5, y + 5, 11, 1);
+      r(ctx, '#8a6a45', x - 6, y - 7, 3, 3); r(ctx, '#8a6a45', x + 4, y - 7, 3, 3);       // orejas
+      r(ctx, '#c9a878', x - 5, y - 6, 1, 2); r(ctx, '#c9a878', x + 5, y - 6, 1, 2);
+      r(ctx, '#3a2a1a', x - 2, y - 4, 1, 3); r(ctx, '#3a2a1a', x + 2, y - 4, 1, 3);       // rayas
+      r(ctx, '#c8d84a', x - 4, y - 1, 2, 2); r(ctx, '#c8d84a', x + 3, y - 1, 2, 2);        // ojos
       r(ctx, C.tinta, x - 3, y - 1, 1, 2); r(ctx, C.tinta, x + 4, y - 1, 1, 2);
       r(ctx, '#f08a9a', x, y + 1, 1, 1); r(ctx, C.crema, x - 2, y + 2, 5, 2);
       r(ctx, C.nieve3, x - 9, y + 1, 3, 1); r(ctx, C.nieve3, x + 7, y + 1, 3, 1);         // bigotes
@@ -115,8 +115,8 @@ window.JUEGOS['dia08-gato'] = {
 
     function colaGato(ctx, x, y, t) {                                      // asoma por un lado y se mueve
       const o = Math.round(Math.sin(t * 10) * 1.5);
-      r(ctx, '#e08a3a', x, y, 2, 7); r(ctx, '#e08a3a', x + 1 + o, y - 3, 2, 4); r(ctx, '#b0602a', x, y + 2, 2, 1);
-      r(ctx, '#b0602a', x + 1 + o, y - 3, 2, 1);
+      r(ctx, '#8a6a45', x, y, 2, 7); r(ctx, '#8a6a45', x + 1 + o, y - 3, 2, 4); r(ctx, '#3a2a1a', x, y + 2, 2, 1);
+      r(ctx, '#3a2a1a', x + 1 + o, y - 3, 2, 1);
     }
 
     function escondite(ctx, s, m, t, i) {
@@ -251,8 +251,8 @@ window.JUEGOS['dia08-gato'] = {
     });
 
     return Comun.crearJuego(contenedor, alTerminar, {
-      titulo: 'HOLLY Y SURI',
-      instruccion: 'UNO DE TUS GATOS (HOLLY O SURI) SE HA ESCONDIDO DETRAS DE UNA CORTINA, UNA MACETA O UNA CAJA. TOCA PARA MIRAR. ¡ENCUENTRALO 3 VECES! FIJATE EN SU COLA...',
+      titulo: 'ENCUENTRA A HOLLY',
+      instruccion: 'HOLLY SE HA ESCONDIDO DETRAS DE UNA CORTINA, UNA MACETA O UNA CAJA. TOCA PARA MIRAR. ¡ENCUENTRALO 3 VECES! FIJATE EN SU COLA...',
       sinDerrota: true,
       pantallaCompleta: true,
       musica: 'noel',
