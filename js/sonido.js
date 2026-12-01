@@ -384,6 +384,15 @@ const Sonido = (() => {
     else if (nombre === 'carta') { ruido(t, 0.04, 0.06, 2500); nota(81, t, 0.04, 'triangle', 0.06); }
     else if (nombre === 'pareja') [79, 84, 88].forEach((m, i) => nota(m, t + i * 0.06, 0.12, 'square', 0.07));
     else if (nombre === 'agua') { ruido(t, 0.6, 0.07, 1400); ruido(t + 0.15, 0.4, 0.05, 900); }
+    else if (nombre === 'guau') {                         // ladrido corto: baja de tono rápido
+      [0, 0.17].forEach((d) => {
+        const osc = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+        osc.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 1400;
+        osc.frequency.setValueAtTime(420, t + d); osc.frequency.exponentialRampToValueAtTime(190, t + d + 0.1);
+        g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(0.09, t + d + 0.01); g.gain.linearRampToValueAtTime(0.0001, t + d + 0.12);
+        osc.connect(f).connect(g).connect(salida); osc.start(t + d); osc.stop(t + d + 0.14);
+      });
+    }
     else if (nombre === 'miau') {                         // maullido: sube y baja de tono con un poco de vibrato
       const osc = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
       osc.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 1800;

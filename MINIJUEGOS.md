@@ -77,6 +77,15 @@ Ventanilla de bocadillos en la planta baja, entre las puertas 2 y 3 (toldo de ra
 - **Música:** `bocadillo` (melodía original, tipo polca). Efecto nuevo: `corte`.
 - **Pruebas:** en modo debug, `bocadilloDebug()` enseña el estado (distancia de la siguiente marca y del siguiente palillo al cuchillo).
 
+## Juego extra escondido: El parque de Lambin
+
+Easter egg: en la planta baja, andando hacia la izquierda más allá del muñeco de nieve (hasta el borde de la pantalla) se entra en un parque nevado. No tiene «!» ni cartel. Como los otros extras, no es ninguna puerta y se puede jugar siempre.
+
+- **Archivo:** `juegos/extra-parque.js`. Contenido en `dias.json` → `parque` (`titulo`, `instruccion`). Se abre con `Dias.abrirExtra('parque')`; al entrar, la chica reaparece junto al muñeco. Se sale con la X (no hay «Saltar»: `sinSaltar: true` en `crearJuego`).
+- **Mecánica:** ← → mueven a Patricia; Espacio lanza la pelota hacia delante, y tocar la pantalla la lanza hasta donde se toque. Lambin corre a por ella, la recoge, vuelve y la deja a los pies de Patricia, que la recoge. No se gana ni se pierde; un marcador cuenta los lanzamientos.
+- **Ambiente:** farolas, banco, muñeco de nieve, nieve cayendo y gente que pasea por el camino del fondo (adultos, niños, corredores) con perritos de varias razas; Lambin les ladra al pasar (`guau` en `js/sonido.js`).
+- **Pruebas:** en modo debug, `parqueDebug()` desde la consola enseña el estado (Lambin, pelota, lanzamientos).
+
 ## Días
 
 Cada día tiene la descripción del usuario. Las **propuestas** son recomendaciones pendientes de confirmar al hacer ese día.

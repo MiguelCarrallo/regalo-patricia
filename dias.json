@@ -28,6 +28,7 @@
     "derrota": "SOLO {n} CANELONES... ¡Y CON LO RICOS QUE ESTABAN!",
     "recompensa": "¡30 canelones! Estás como una bola, pero has demostrado estar más que preparada para las comidas de Navidad. Ve haciendo hueco: cada día de diciembre se abre una puerta nueva."
   },
+  "parque": { "titulo": "El parque de Lambin", "etiqueta": "Extra", "juego": "extra-parque", "instruccion": "LANZA LA PELOTA CON ESPACIO (O TOCANDO DONDE QUIERAS QUE CAIGA) Y LAMBIN IRA A POR ELLA. ← → PARA MOVERTE. CUANDO QUIERAS, SAL CON LA X.", "recompensa": "" },
   "bocadillo": {
     "titulo": "El bocadillo kilométrico",
     "etiqueta": "Extra",

@@ -81,7 +81,7 @@ const Dias = (() => {
     const json = await resp.json();
     datos = Array.isArray(json.dias) ? json.dias : [];
     bienvenida = json.bienvenida || null;
-    extras = { canelones: json.canelones || null, bocadillo: json.bocadillo || null };
+    extras = { canelones: json.canelones || null, bocadillo: json.bocadillo || null, parque: json.parque || null };
   }
 
   /* ---------- Modal ---------- */

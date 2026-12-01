@@ -324,7 +324,7 @@ const Comun = (() => {
       else if (fase === 'perdido' && tFase > 0.8 && entrada.pulsado('accion')) empezar();
       else if (fase === 'jugando') {
         tJugando += dt;
-        if (cfg.sinDerrota && tJugando > 120) mostrarSaltar();
+        if (cfg.sinDerrota && !cfg.sinSaltar && tJugando > 120) mostrarSaltar();
         cfg.actualizar(dt, api);
       }
       if (fase !== 'jugando') entrada.pulsado('toque');

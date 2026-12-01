@@ -283,9 +283,16 @@
     } else {
       if (dx) jug.dir = dx;
       const tope = jug.planta === 0 ? mesaX() - 12 : X_MAX;     // en la calle, la mesa de los canelones corta el paso
-      jug.x = Math.max(X_MIN, Math.min(tope, jug.x + dx * VEL * dt));
+      // en la calle se puede seguir hacia la izquierda, más allá del muñeco de nieve: allí está el parque escondido
+      jug.x = Math.max(jug.planta === 0 ? 0 : X_MIN, Math.min(tope, jug.x + dx * VEL * dt));
       jug.modo = dx ? 'andar' : 'idle';
       if (dx && Math.floor(jug.t * 4) !== Math.floor((jug.t - dt) * 4)) Sonido.efecto('paso');   // pisadas en la nieve
+    }
+
+    // easter egg: al llegar al borde izquierdo de la calle se entra en el parque de Lambin
+    if (!bloqueado && !jug.enEscalera && jug.planta === 0 && dx < 0 && jug.x <= 6) {
+      if (Dias.abrirExtra('parque')) { Sonido.efecto('abrir'); jug.x = 52; jug.dir = 1; }
+      else jug.x = 8;
     }
 
     // puerta que hay delante (o el muñeco de nieve, a la izquierda de la planta baja)
