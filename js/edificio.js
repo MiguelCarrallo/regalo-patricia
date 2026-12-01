@@ -168,6 +168,15 @@ const Edificio = (() => {
       if (a > 0.45) R('#f4f8ff', x, CIELO + 6, 3, 1);
       if (a > 0.62) R('#cfe4ff', x + 1, CIELO + 7, 1, 2 + Math.floor(azar(x, 5) * 4));    // carámbanos
     }
+    // Cartel de madera sobre el tejado: la casa de la familia de Patricia
+    {
+      const frase = 'CASA DE LOS CA-CAS', wt = Comun.medir(frase), cxp = 172, bx = Math.round(cxp - wt / 2) - 5, by = CIELO - 15;
+      R('#5c3414', bx + 6, by + 11, 3, 6); R('#5c3414', bx + wt - 2, by + 11, 3, 6);          // postes
+      R('#16161c', bx - 1, by - 1, wt + 12, 14);                                                // borde
+      R('#a9763f', bx, by, wt + 10, 12); R('#c98a3a', bx, by, wt + 10, 1); R('#8f5524', bx, by + 11, wt + 10, 1);
+      Comun.texto(g, frase, bx + 5, by + 3, '#3a2010');
+      R('#f4f8ff', bx - 1, by - 3, wt + 12, 2); R('#f4f8ff', bx + 2, by - 4, 6, 1); R('#f4f8ff', bx + wt - 6, by - 4, 8, 1);   // nieve encima
+    }
     // Cornisa y guirnalda de luces
     R('#cfc8bd', X0 - 4, yTop - 1, anchoPared + 8, 3); R('#8c857b', X0 - 4, yTop + 1, anchoPared + 8, 1);
     const luces = ['#ff5c5c', '#ffd24a', '#5cd6ff', '#7dff7a', '#ff8ad8'];
