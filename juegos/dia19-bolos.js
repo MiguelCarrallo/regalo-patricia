@@ -159,7 +159,7 @@ window.JUEGOS['dia19-bolos'] = {
 
     function dibujar(ctx, api) {
       const t = api.t, e = api.textoEscala, altoCaja = Comun.altoTexto(e) + 8, arriba = 6 + altoCaja + 4;
-      const K = Math.max(1, Math.floor(Math.min(api.ancho / W, (api.alto - arriba) / H)));
+      const kk = Math.min(api.ancho / W, (api.alto - arriba) / H), K = kk >= 1 ? Math.floor(kk) : Math.max(0.5, kk);   // en un móvil bajito la pista se reduce para que quepa entera
       const x0 = Math.floor((api.ancho - W * K) / 2), y0 = arriba + Math.max(0, Math.floor((api.alto - arriba - H * K) / 2));
       Comun.fondoNoche(ctx, t, api.alto, api.ancho);
       ctx.save(); ctx.translate(x0, y0); ctx.scale(K, K);
