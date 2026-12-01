@@ -173,8 +173,8 @@ window.JUEGOS['dia19-bolos'] = {
       r(ctx, C.rojo, CALLE[0], SALIDA_Y + 8, CALLE[1] - CALLE[0], 2);       // línea de salida
       for (let k = 0; k < 7; k++) { const fx = CALLE[0] + 13 + k * 12, fy = 128; r(ctx, C.verde, fx, fy, 2, 2); r(ctx, C.verde, fx - 1, fy + 2, 4, 1); }   // marcas de puntería
       // cartel de madera al fondo
-      r(ctx, C.maderaOsc, CENTRO - 26, 2, 52, 14); r(ctx, C.madera, CENTRO - 25, 3, 50, 12);
-      texto(ctx, 'HOCKEY', CENTRO, 6, C.crema, { centro: true });
+      r(ctx, '#f2e24c', CENTRO - 31, 2, 62, 14); r(ctx, '#1f2f6b', CENTRO - 30, 3, 60, 12);
+      texto(ctx, 'CLUBLIGANS', CENTRO, 6, '#f2e24c', { centro: true });
       // huella de la bola
       for (const p of rastro) r(ctx, '#cdd8ea', p.x - 1, p.y, 3, 2);
       // muñecos (de arriba abajo para que se tapen bien)
