@@ -29,6 +29,7 @@
     "recompensa": "¡30 canelones! Estás como una bola, pero has demostrado estar más que preparada para las comidas de Navidad. Ve haciendo hueco: cada día de diciembre se abre una puerta nueva."
   },
   "parque": { "titulo": "El parque de Lambin", "etiqueta": "Extra", "juego": "extra-parque", "instruccion": "LANZA LA PELOTA CON ESPACIO (O TOCANDO DONDE QUIERAS QUE CAIGA) Y LAMBIN IRA A POR ELLA. ← → PARA MOVERTE. CUANDO QUIERAS, SAL CON LA X.", "recompensa": "" },
+  "agility": { "titulo": "El circuito de Lambin", "etiqueta": "Extra", "juego": "extra-agility", "instruccion": "ERES LAMBIN: RECORRE EL CIRCUITO DE AGILITY. ← → ANDAR · ESPACIO O ↑ SALTAR (MAS RATO, MAS ALTO) · ↓ AGACHARSE EN LOS TUNELES. LOS HIDRANTES GUARDAN TU SITIO. ¡PATRICIA TE ESPERA EN LA META!", "recompensa": "¡Circuito completado! Lambin ha saltado vallas, gateado por túneles y cruzado el estanque helado sin mojarse las patas. ¡Campeona de agility, y Patricia la más orgullosa de la pista!" },
   "bocadillo": {
     "titulo": "El bocadillo kilométrico",
     "etiqueta": "Extra",

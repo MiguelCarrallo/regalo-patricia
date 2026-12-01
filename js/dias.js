@@ -81,7 +81,7 @@ const Dias = (() => {
     const json = await resp.json();
     datos = Array.isArray(json.dias) ? json.dias : [];
     bienvenida = json.bienvenida || null;
-    extras = { canelones: json.canelones || null, bocadillo: json.bocadillo || null, parque: json.parque || null };
+    extras = { canelones: json.canelones || null, bocadillo: json.bocadillo || null, parque: json.parque || null, agility: json.agility || null };
   }
 
   /* ---------- Modal ---------- */
@@ -280,6 +280,14 @@ const Dias = (() => {
     return true;
   }
 
+  // Pasa de un juego extra a otro sin volver al edificio (por ejemplo, del parque al circuito de agility)
+  function cambiarExtra(nombre) {
+    if (!modalAbierto || !extras[nombre]) return false;
+    quitarMinijuego();
+    abrirMinijuego(0, extras[nombre], ++ficha);
+    return true;
+  }
+
   // Abre la puerta n si está permitido. Devuelve false si todavía no toca.
   function abrirPuerta(n) {
     if (n < 1 || n > TOTAL || n > diaActual) return false;
@@ -346,6 +354,6 @@ const Dias = (() => {
 
   return {
     TOTAL, debug, diaActual, cargar, estado, info, abrirPuerta, cerrarModal,
-    hayModal: () => modalAbierto, hayDialogo: () => !!dialogo, avanzarDialogo, hablarMuneco, munecoVisto, guardarDato, dato, abrirExtra
+    hayModal: () => modalAbierto, hayDialogo: () => !!dialogo, avanzarDialogo, hablarMuneco, munecoVisto, guardarDato, dato, abrirExtra, cambiarExtra
   };
 })();

@@ -315,6 +315,7 @@ const Comun = (() => {
 
     let reloj = 0, ultimo = performance.now();
     function bucle(ahora) {
+      if (terminado) return;                 // un juego destruido desde su propio bucle (cambiarExtra) no debe seguir vivo
       const dt = Math.max(0, Math.min(0.05, (ahora - ultimo) / 1000));
       ultimo = ahora;
       api.t += dt; tFase += dt;
@@ -324,7 +325,7 @@ const Comun = (() => {
       else if (fase === 'perdido' && tFase > 0.8 && entrada.pulsado('accion')) empezar();
       else if (fase === 'jugando') {
         tJugando += dt;
-        if (cfg.sinDerrota && !cfg.sinSaltar && tJugando > 120) mostrarSaltar();
+        if (cfg.sinDerrota && !cfg.sinSaltar && tJugando > (cfg.saltarTras || 120)) mostrarSaltar();
         cfg.actualizar(dt, api);
       }
       if (fase !== 'jugando') entrada.pulsado('toque');
@@ -396,6 +397,23 @@ const Comun = (() => {
     if (tipo === 'lambin') {                                                           // perra grande, de patas y orejas largas
       const pelo = '#d9a45e', osc = '#b9803a', crema = '#f1dfbb', pata = '#fff6e4', oreja = '#a8743a', puntaOreja = '#7a4f24', tinta = PALETA.tinta;
       const baja = pose === 'olfatear' || pose === 'peluche';
+      if (pose === 'agachada') {                                                       // gateando: muy pegada al suelo (10 px de alto)
+        const m2 = Math.floor(t * 9) % 2;
+        R(pelo, -10, -9, 17, 5); R(osc, -10, -9, 17, 1); R(crema, -8, -5, 13, 1);
+        R(pelo, -10, -4 + 0, 3, 4); R(pata, -10 + m2 * 2, -2, 3, 2); R(pelo, 3, -4, 2, 4); R(pata, 3 - m2 * 2, -2, 3, 2);
+        R(pelo, -13, -8, 3, 2);                                                        // cola baja
+        R(pelo, 6, -10, 6, 5); R(pelo, 11, -8, 5, 3); R(crema, 10, -6, 5, 2); R(tinta, 15, -8, 2, 2); R(tinta, 9, -9, 1, 1);
+        R(oreja, 6, -10, 3, 6); R(puntaOreja, 6, -5, 3, 1); R('#ff8a2a', 5, -8, 2, 1);
+        return;
+      }
+      if (pose === 'salto') {                                                          // en el aire: patas estiradas
+        R(pelo, -10, -17, 17, 7); R(osc, -10, -17, 17, 1); R(crema, -8, -11, 13, 1);
+        R(pelo, -16, -13, 6, 2); R(pata, -18, -13, 3, 2); R(pelo, 7, -13, 6, 2); R(pata, 12, -13, 3, 2);   // atrás y delante estiradas
+        R(pelo, -12, -20 + cola, 2, 4); R('#ff8a2a', 5, -18, 3, 1);
+        R(pelo, 5, -23, 4, 7); R(pelo, 7, -26, 6, 5); R(pelo, 12, -24, 5, 3); R(crema, 11, -22, 5, 2);
+        R(tinta, 16, -24, 2, 2); R(tinta, 10, -25, 1, 1); R(oreja, 7, -26, 3, 9); R(puntaOreja, 7, -19, 3, 2);
+        return;
+      }
       const m = pose === 'andar' ? paso : 0;                                         // paso al andar: las patas se cruzan
       R(pelo, -10, -14, 17, 7); R(osc, -10, -14, 17, 1); R(crema, -8, -8, 13, 1);      // cuerpo
       R(pelo, -10, -7, 3, 5); R(crema, -10, -3, 3, 1); R(pata, -10 + m * 2, -2, 3, 2); // patas de atrás

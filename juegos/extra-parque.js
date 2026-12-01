@@ -35,6 +35,7 @@ window.JUEGOS['extra-parque'] = {
       for (let i = 0; i < 46; i++) copos.push({ x: Math.random() * 600, y: Math.random() * 400, v: 8 + Math.random() * 12, f: Math.random() * 6 });
     }
 
+    let empuje = 0, saliendo = false;
     const limites = (api) => ({ min: api.cruceta ? api.cruceta.derecha + 6 : 12, max: api.ancho - 12 });
 
     function lanzar(tx, api) {
@@ -58,6 +59,11 @@ window.JUEGOS['extra-parque'] = {
       jug.andando = !!dx;
       jug.x = Math.max(lim.min, Math.min(lim.max, jug.x + dx * VEL * dt));
       if (dx && Math.floor(api.t * 4) !== Math.floor((api.t - dt) * 4)) Sonido.efecto('paso');
+      // esquina derecha: el cartel del circuito de agility (seguir andando contra el borde entra)
+      if (dx > 0 && jug.x >= lim.max - 0.5) {
+        empuje += dt;
+        if (empuje > 0.35 && !saliendo) { saliendo = true; if (Dias.cambiarExtra('agility')) Sonido.efecto('abrir'); else saliendo = false; return; }
+      } else empuje = 0;
       if (ayuda > 0) ayuda -= dt;
 
       // lanzar: Espacio (más o menos lejos, delante de ella) o tocar donde se quiere que caiga
@@ -251,6 +257,16 @@ window.JUEGOS['extra-parque'] = {
       Comun.fondoNoche(ctx, t, hor + 2, ancho);
       const clave = ancho + 'x' + alto + 'x' + hor + 'x' + suelo;
       ctx.drawImage(fondos[clave] || (fondos[clave] = crearFondo(ancho, alto, hor, suelo)), 0, 0);
+
+      // cartel del circuito de agility, en la esquina derecha
+      {
+        const sx = ancho - 14, wt = Comun.medir('AGILITY');
+        ctx.fillStyle = '#5c3414'; ctx.fillRect(sx - 1, suelo - 30, 3, 30);
+        ctx.fillStyle = '#16161c'; ctx.fillRect(sx - wt - 8, suelo - 43, wt + 14, 15);
+        ctx.fillStyle = '#c98a3a'; ctx.fillRect(sx - wt - 7, suelo - 42, wt + 12, 13);
+        texto(ctx, 'AGILITY', sx - wt - 4, suelo - 40, '#5c3414');
+        ctx.fillStyle = '#5c3414'; ctx.fillRect(sx - 2, suelo - 33, 6, 1); ctx.fillRect(sx + 2, suelo - 34, 1, 3); ctx.fillRect(sx + 3, suelo - 33, 1, 1);
+      }
 
       for (const p of [...paseantes].sort((a, b) => a.carril - b.carril)) persona(ctx, p, t);
 
