@@ -159,7 +159,7 @@ window.JUEGOS['dia23-estrella'] = {
         R('#ff8a2a', 4, -9, 4, 1);                                                      // collar luminoso
         R('#d6a066', -9, -12 + (Math.floor(t * 4) % 2), 2, 5);
       } else if (tipo === 'holly' || tipo === 'suri') {                                  // gatos
-        const c = tipo === 'holly' ? '#8a6a45' : '#e8b068';
+        const c = tipo === 'holly' ? '#8a6a45' : '#f4f4f8';
         R(c, -5, -6, 9, 5); R(c, 2, -10, 5, 5); R(c, 2, -11, 1, 1); R(c, 6, -11, 1, 1);
         R(C.oroClaro, 3, -9, 1, 1); R(C.oroClaro, 5, -9, 1, 1); R(c, -7, -10 + (Math.floor(t * 2) % 2), 1, 5);
       } else if (tipo === 'tortugas') {                                                  // tres tortugas en fila
