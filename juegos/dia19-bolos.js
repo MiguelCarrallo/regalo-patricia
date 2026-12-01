@@ -173,8 +173,16 @@ window.JUEGOS['dia19-bolos'] = {
       r(ctx, C.rojo, CALLE[0], SALIDA_Y + 8, CALLE[1] - CALLE[0], 2);       // línea de salida
       for (let k = 0; k < 7; k++) { const fx = CALLE[0] + 13 + k * 12, fy = 128; r(ctx, C.verde, fx, fy, 2, 2); r(ctx, C.verde, fx - 1, fy + 2, 4, 1); }   // marcas de puntería
       // cartel de madera al fondo
-      r(ctx, '#f2e24c', CENTRO - 31, 2, 62, 14); r(ctx, '#1f2f6b', CENTRO - 30, 3, 60, 12);
-      texto(ctx, 'CLUBLIGANS', CENTRO, 6, '#f2e24c', { centro: true });
+      r(ctx, '#f2e24c', CENTRO - 41, 2, 82, 14); r(ctx, '#1f2f6b', CENTRO - 40, 3, 80, 12);
+      // escudo de Clubligans: círculo blanco con una V de dos rayas (azul marino y amarilla)
+      const ex = CENTRO - 31;
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ex, 9.5, 8, 0, Math.PI * 2); ctx.fill();
+      for (let yy = 0; yy < 10; yy++) {
+        const lx = ex - 5 + Math.round(yy * 0.45), rx = ex + 4 - Math.round(yy * 0.45);
+        r(ctx, '#1f2f6b', lx, 5 + yy, 1, 1); r(ctx, '#f2e24c', lx + 1, 5 + yy, 2, 1);
+        r(ctx, '#f2e24c', rx - 1, 5 + yy, 2, 1); r(ctx, '#1f2f6b', rx + 1, 5 + yy, 1, 1);
+      }
+      texto(ctx, 'CLUBLIGANS', CENTRO + 10, 6, '#f2e24c', { centro: true });
       // huella de la bola
       for (const p of rastro) r(ctx, '#cdd8ea', p.x - 1, p.y, 3, 2);
       // muñecos (de arriba abajo para que se tapen bien)
