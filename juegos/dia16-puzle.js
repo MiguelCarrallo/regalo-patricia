@@ -140,7 +140,7 @@ window.JUEGOS['dia16-puzle'] = {
 
     return Comun.crearJuego(contenedor, alTerminar, {
       titulo: 'PUZZLE DESLIZANTE',
-      instruccion: 'EL TERREMOTO HA ROTO UNA FOTO TUYA. TOCA UNA PIEZA JUNTO AL HUECO PARA MOVERLA (O USA LAS FLECHAS) HASTA RECOMPONERLA.',
+      instruccion: 'EL TERREMOTO HA ROTO UNA FOTO VUESTRA. TOCA UNA PIEZA JUNTO AL HUECO PARA MOVERLA (O USA LAS FLECHAS) HASTA RECOMPONERLA.',
       sinDerrota: true,
       pantallaCompleta: true,
       musica: 'puzle',
