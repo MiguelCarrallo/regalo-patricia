@@ -1,8 +1,8 @@
 'use strict';
-/* Día 21 — Trineo por la cuesta (en primera persona).
-   Pseudo-3D: la calle nevada se pierde hacia el horizonte (con curvas) y abajo se ven la punta del trineo y las
-   manoplas con la cuerda. Con ← → (o el dedo a un lado de la pantalla) se esquivan muñecos de nieve, abetos,
-   rocas y otros trineos, y se recogen regalos. La velocidad no para de subir. Al chocar se para un momento y
+/* Día 21 — Bici por la cuesta (en primera persona; el archivo conserva el nombre antiguo del trineo).
+   Pseudo-3D: la calle nevada se pierde hacia el horizonte (con curvas) y abajo se ven el manillar de una bici de
+   carretera, las manos en las manetas y la rueda delantera. Con ← → (o el dedo a un lado de la pantalla) se esquivan
+   muñecos de nieve, abetos, rocas y otros ciclistas, y se recogen regalos. La velocidad no para de subir. Al chocar se para un momento y
    pierde un regalo. Llega a la meta al reunir 12. No se puede perder.
    Unidades del mundo: la calle mide 2 de ancho (de -1 a 1); la profundidad z va en las mismas unidades. */
 window.JUEGOS = window.JUEGOS || {};
@@ -10,7 +10,7 @@ window.JUEGOS['dia21-trineo'] = {
   iniciarJuego(contenedor, alTerminar) {
     const { PALETA: C, texto } = Comun;
     const META = 12, LIBRE = 0.82, ALTURA_OJO = 0.55, LEJOS = 120;
-    const V_INI = 16, V_MAX = 44, LATERAL = 2.4, MEDIO_TRINEO = 0.14;
+    const V_INI = 16, V_MAX = 44, LATERAL = 2.4, MEDIO_BICI = 0.14;
     const COLORES = [[C.rojo, C.oro], [C.verde, C.nieve], ['#4a7ad8', C.oroClaro], ['#9a5ad0', C.nieve], [C.oro, C.rojo]];
     const ANCHO_OBJ = { muneco: 0.22, abeto: 0.28, roca: 0.3, nino: 0.28 };   // medio ancho para los choques
     const ALTO_OBJ = { muneco: 0.8, abeto: 1.15, roca: 0.3, nino: 0.55, regalo: 0.3 };
@@ -25,7 +25,7 @@ window.JUEGOS['dia21-trineo'] = {
     // Curvatura de la calle (cambia despacio): desplaza cada punto lejano c·dz² hacia un lado
     const curva = (z) => 0.0035 * Math.sin(z / 170) + 0.0015 * Math.sin(z / 61);
 
-    // Una fila nueva al fondo: 1 o 2 obstáculos dejando siempre hueco para el trineo, y a veces un regalo
+    // Una fila nueva al fondo: 1 o 2 obstáculos dejando siempre hueco para la bici, y a veces un regalo
     function nuevaFila(z) {
       filas++;
       const dificil = Math.min(1, dist / 1800);
@@ -72,7 +72,7 @@ window.JUEGOS['dia21-trineo'] = {
         if (Math.abs(o.x) > LIBRE) { o.vx = -o.vx; o.x = Math.sign(o.x) * LIBRE; }
       }
 
-      // choques y regalos al llegar a la altura del trineo
+      // choques y regalos al llegar a la altura de la bici
       for (const o of objetos) {
         const dz = o.z - dist, dx = o.x - x;
         if (dz > 1.2 || dz < -0.6) continue;
@@ -85,7 +85,7 @@ window.JUEGOS['dia21-trineo'] = {
               return;
             }
           }
-        } else if (invulnerable <= 0 && Math.abs(dx) < ANCHO_OBJ[o.tipo] + MEDIO_TRINEO) {
+        } else if (invulnerable <= 0 && Math.abs(dx) < ANCHO_OBJ[o.tipo] + MEDIO_BICI) {
           aturdido = 0.8; invulnerable = 2; vx = 0; rojo = 0.25; api.sacudir(0.3); Sonido.efecto('golpe');
           if (regalos > 0) { regalos--; api.aviso('-1', api.ancho / 2, api.alto * 0.62, C.rojoClaro); }
         }
@@ -120,9 +120,17 @@ window.JUEGOS['dia21-trineo'] = {
     }
 
     function roca(ctx) { r(ctx, '#5c5866', -8, -6, 16, 6); r(ctx, '#7a7686', -6, -7, 10, 3); r(ctx, C.nieve, -7, -8, 12, 2); r(ctx, '#3a3a44', -8, 0, 16, 1); }
+    // Otro ciclista cruzando la calle, de lado (los pies en y = 0; dir = hacia dónde va)
     function nino(ctx, dir) {
-      r(ctx, C.rojoOsc, -8, 1, 16, 1); r(ctx, C.rojoOsc, 7 * dir, -1, 1, 2); r(ctx, '#a9763f', -7, -2, 14, 3);
-      r(ctx, '#4a7ad8', -3, -9, 7, 7); r(ctx, C.piel, -2, -14, 5, 5); r(ctx, C.verde, -3, -15, 7, 2); r(ctx, C.nieve, 0, -17, 2, 2);
+      ctx.save(); ctx.scale(dir, 1);
+      const rueda = (cx) => { ctx.fillStyle = '#1c1c24'; Sprites.disco(ctx, cx, -4, 4); ctx.fillStyle = '#9aa0b0'; Sprites.disco(ctx, cx, -4, 3); ctx.fillStyle = '#1c1c24'; Sprites.disco(ctx, cx, -4, 1); };
+      rueda(-6); rueda(6);
+      r(ctx, '#f4f4f8', -6, -5, 5, 1); r(ctx, '#f4f4f8', -4, -9, 1, 5); r(ctx, '#f4f4f8', -4, -9, 8, 1); r(ctx, '#f4f4f8', 4, -9, 1, 5);   // cuadro de carretera
+      r(ctx, '#e8384f', -5, -10, 3, 1);                                              // sillín
+      r(ctx, '#4a7ad8', -3, -16, 5, 6); r(ctx, '#4a7ad8', 0, -14, 5, 2);            // espalda inclinada y brazos al manillar
+      r(ctx, C.piel, 2, -19, 4, 4); r(ctx, C.verde, 2, -20, 5, 2); r(ctx, C.nieve, 5, -22, 2, 2);   // cabeza con gorro
+      r(ctx, C.tinta, -3, -10, 2, 3);                                                // pierna
+      ctx.restore();
     }
     function farola(ctx) {
       r(ctx, '#2b2b36', -1, -30, 2, 30); r(ctx, '#2b2b36', -3, -1, 6, 2);
@@ -163,21 +171,25 @@ window.JUEGOS['dia21-trineo'] = {
     }
 
     function trineo(ctx, api, t) {
-      // la punta del trineo, las rodillas y las manoplas con la cuerda, en primer plano
-      const P = Math.max(2, Math.floor(api.alto / 90)), cx = Math.round(api.ancho / 2 - vx * P * 2), base = api.alto;
-      const tiembla = vel > 0 && Math.floor(t * 20) % 2 ? P / 2 : 0, y0 = base - 22 * P + tiembla;
+      // la rueda delantera, el manillar de carretera (de cabra) y las manos en las manetas, en primer plano
+      const P = Math.max(2, Math.floor(api.alto / 70)), cx = Math.round(api.ancho / 2 - vx * P * 2), base = api.alto;
+      const tiembla = vel > 0 && Math.floor(t * 20) % 2 ? P / 2 : 0, y0 = base - 24 * P + tiembla;
       const R = (c, px, py, w, h) => r(ctx, c, cx + px * P, y0 + py * P, w * P, h * P);
-      R(C.rojoOsc, -22, 4, 2, 18); R(C.rojoOsc, 20, 4, 2, 18); R(C.rojoOsc, -21, 2, 2, 3); R(C.rojoOsc, 19, 2, 2, 3);   // patines curvados
-      R(C.rojoOsc, -20, 0, 3, 2); R(C.rojoOsc, 17, 0, 3, 2);
-      R('#7a5236', -18, 6, 36, 16);
-      for (let k = 0; k < 4; k++) R('#b07a44', -18, 7 + k * 4, 36, 2);                                     // tablas
-      R('#5c3e2a', -18, 6, 36, 1);
-      R('#2a3a6a', -15, 10, 9, 12); R('#2a3a6a', 6, 10, 9, 12); R('#3a4a7a', -14, 10, 7, 3); R('#3a4a7a', 7, 10, 7, 3);   // rodillas
-      // cuerda de la punta a las manos
-      const tira = Math.round(-vx * 2);
-      R('#e8dcc0', -12 + tira, 2, 24, 1); R('#e8dcc0', -12 + tira, 2, 1, 7); R('#e8dcc0', 11 + tira, 2, 1, 7);
-      R(C.rojo, -15 + tira, 7, 6, 5); R(C.rojoOsc, -15 + tira, 11, 6, 1); R(C.nieve, -15 + tira, 7, 6, 1);   // manoplas
-      R(C.rojo, 9 + tira, 7, 6, 5); R(C.rojoOsc, 9 + tira, 11, 6, 1); R(C.nieve, 9 + tira, 7, 6, 1);
+      const giro = Math.round(vx * 3);                                              // la rueda se tuerce al girar
+      for (let k = 0; k < 5; k++) {                                                  // rueda fina, de arriba (lejos) a abajo (cerca)
+        const o = Math.round(giro * (1 - k / 4));
+        R('#1c1c24', -2 + o, k * 2, 4, 2); R('#5a5a66', -1 + o, k * 2, 1, 2); R('#e6e8f0', o, k * 2, 1, 2);
+      }
+      R('#e8384f', -1, 9, 3, 2);                                                     // cuadro (rojo) y potencia
+      R('#2a2a34', -2, 11, 5, 3);
+      // manillar: barra curvada con las manetas hacia delante y la cinta
+      R('#2a2a34', -15, 14, 30, 3); R('#3a3a46', -15, 14, 30, 1);
+      R('#2a2a34', -16, 11, 3, 5); R('#2a2a34', 13, 11, 3, 5);                       // manetas
+      R('#5a5a66', -15, 10, 1, 1); R('#5a5a66', 14, 10, 1, 1);                       // palancas de freno
+      // manos con guantes y antebrazos
+      R(C.rojo, -17, 12, 6, 5); R(C.rojoOsc, -17, 16, 6, 1); R(C.nieve, -17, 12, 6, 1);
+      R(C.rojo, 11, 12, 6, 5); R(C.rojoOsc, 11, 16, 6, 1); R(C.nieve, 11, 12, 6, 1);
+      R('#2a3a6a', -16, 17, 5, 7); R('#2a3a6a', 11, 17, 5, 7);
       // nieve que salta por los lados al girar
       if (Math.abs(vx) > 0.4) for (let k = 0; k < 6; k++) {
         const lado = vx > 0 ? -1 : 1, sx = cx + lado * (22 + ruido(k, Math.floor(t * 12)) * 10) * P;
@@ -233,9 +245,9 @@ window.JUEGOS['dia21-trineo'] = {
       objetos: objetos.map((o) => ({ tipo: o.tipo, x: o.x, dy: o.z - dist, vx: o.vx || 0 })) });
 
     return Comun.crearJuego(contenedor, alTerminar, {
-      titulo: 'TRINEO POR LA CUESTA',
+      titulo: 'BICI POR LA CUESTA',
       flechas: ['izquierda', 'derecha'],
-      instruccion: 'BAJA EN TRINEO POR LA CALLE NEVADA. ESQUIVA MUÑECOS, ABETOS, ROCAS Y OTROS TRINEOS CON ← → (O TOCANDO A UN LADO) Y RECOGE 12 REGALOS PARA LLEGAR A LA META. ¡CADA VEZ IRÁS MÁS RÁPIDO!',
+      instruccion: 'BAJA EN TU BICI DE CARRETERA POR LA CALLE NEVADA. ESQUIVA MUÑECOS, ABETOS, ROCAS Y OTROS CICLISTAS CON ← → (O TOCANDO A UN LADO) Y RECOGE 12 REGALOS PARA LLEGAR A LA META. ¡CADA VEZ IRÁS MÁS RÁPIDO!',
       sinDerrota: true,
       pantallaCompleta: true,
       musica: 'trineo',

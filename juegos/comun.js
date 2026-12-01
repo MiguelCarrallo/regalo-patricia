@@ -378,7 +378,7 @@ const Comun = (() => {
   /* ---------- Mascotas de Patricia (se dibujan en varios juegos) ----------
      tipo: 'lambin' (la perra), 'holly' (gata atigrada), 'suri' (gata blanca).
      (x, y) = los pies; mira = 1 derecha / -1 izquierda; t = segundos (para animar).
-     pose: 'quieta' | 'andar' | 'olfatear' (perra, con el hocico abajo) | 'dormida' (gatas). */
+     pose: 'quieta' | 'andar' | 'olfatear' y 'peluche' (perra: hocico abajo / jugando con su peluche) | 'dormida' (gatas). */
   function mascota(ctx, tipo, x, y, mira, t, pose) {
     pose = pose || 'quieta';
     mira = mira < 0 ? -1 : 1;
@@ -393,7 +393,14 @@ const Comun = (() => {
       R(pelo, -7, -9, 12, 6); R(osc, -7, -9, 12, 1);                                   // cuerpo
       R(pelo, patas[0], -3, 2, 3); R(pelo, patas[1], -3, 2, 3);                        // patas
       R(pelo, -9, -12 + cola, 2, 5);                                                   // cola que se mueve
-      if (pose === 'olfatear') {                                                       // el hocico casi pegado al suelo
+      if (pose === 'peluche') {                                                        // juega con su peluche: lo zarandea y lo lanza
+        const salto = Math.floor(t * 3) % 4 === 0 ? 4 : 0, b = Math.floor(t * 6) % 2;
+        R(pelo, 4, -9, 3, 4); R(pelo, 6, -8 + b, 6, 6); R(oreja, 6, -8 + b, 2, 4);
+        R(tinta, 10, -6 + b, 1, 1); R(tinta, 12, -4 + b, 1, 1); R('#ff8a2a', 4, -9, 3, 1);
+        const ox = 14, oy = -5 - salto;                                                // el peluchín (un osito marrón)
+        R('#a8643c', ox, oy, 5, 4); R('#a8643c', ox, oy - 1, 1, 1); R('#a8643c', ox + 4, oy - 1, 1, 1);
+        R('#f3d9a8', ox + 1, oy + 1, 3, 2); R(tinta, ox + 1, oy, 1, 1); R(tinta, ox + 3, oy, 1, 1);
+      } else if (pose === 'olfatear') {                                                       // el hocico casi pegado al suelo
         const b = Math.floor(t * 6) % 2;
         R(pelo, 4, -9, 3, 4); R(pelo, 6, -8 + b, 6, 6); R(oreja, 6, -8 + b, 2, 4);
         R(tinta, 10, -6 + b, 1, 1); R(tinta, 12, -4 + b, 1, 1); R('#ff8a2a', 4, -9, 3, 1);
