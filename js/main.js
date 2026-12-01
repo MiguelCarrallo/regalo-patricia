@@ -189,6 +189,7 @@
   let camY = objetivoCamara();
   const sacudidas = {};
   let puertaCercana = 0;
+  const botonAccion = document.querySelector('#tactil .tecla.grande');   // ABRIR (solo táctil)
   let munecoCerca = false;                 // junto al muñeco de nieve del portal (planta baja, a la izquierda)
   const MUNECO_X = 27;
   let mesaCerca = false;                   // junto a la mesa de los canelones (planta baja, en la calle a la derecha)
@@ -298,6 +299,8 @@
         if (d.planta === jug.planta && Math.abs(jug.x - d.cx) <= 12) { puertaCercana = n; break; }
       }
     }
+    // En el móvil, el botón ABRIR solo se ve delante de una puerta, del muñeco de nieve o de los extras
+    if (botonAccion) botonAccion.classList.toggle('sin-accion', !(puertaCercana || munecoCerca || mesaCerca || bocataCerca));
 
     camY += (objetivoCamara() - camY) * Math.min(1, dt * 6);
   }

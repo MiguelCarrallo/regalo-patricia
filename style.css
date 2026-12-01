@@ -221,6 +221,7 @@ body.jugando #silencio { z-index: 7; right: 88px; }
 }
 #tactil .tecla { pointer-events: auto; opacity: 0.82; }
 #tactil .tecla.activa { opacity: 1; }
+#tactil .tecla.grande.sin-accion { visibility: hidden; }          /* ABRIR solo delante de una puerta (la clase la pone main.js) */
 .cruz {
   display: grid;
   grid-template-columns: repeat(3, 52px);
