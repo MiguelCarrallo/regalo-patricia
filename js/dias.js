@@ -249,6 +249,19 @@ const Dias = (() => {
     document.querySelector('#modal .caja').focus();
   }
 
+  // Ventana de texto suelto (por ejemplo, la lista de vales que ya ha abierto)
+  function mostrarTexto(etiqueta, titulo, texto) {
+    if (modalAbierto) return false;
+    $('modal-dia').textContent = etiqueta;
+    $('modal-titulo').textContent = titulo;
+    $('modal-foto').classList.add('oculto');
+    $('modal-texto').textContent = texto;
+    $('modal').classList.remove('oculto');
+    document.querySelector('#modal .caja').focus();
+    modalAbierto = true;
+    return true;
+  }
+
   function abrirMinijuego(n, entrada, miFicha) {
     const { capa, contenedor } = pantallaJuego();
     contenedor.replaceChildren();
@@ -369,6 +382,6 @@ const Dias = (() => {
 
   return {
     TOTAL, debug, diaActual, cargar, estado, info, abrirPuerta, cerrarModal,
-    hayModal: () => modalAbierto, hayDialogo: () => !!dialogo, avanzarDialogo, hablarMuneco, munecoVisto, guardarDato, dato, abrirExtra, cambiarExtra, vales: () => vales
+    hayModal: () => modalAbierto, hayDialogo: () => !!dialogo, avanzarDialogo, hablarMuneco, munecoVisto, guardarDato, dato, abrirExtra, cambiarExtra, mostrarTexto, vales: () => vales
   };
 })();

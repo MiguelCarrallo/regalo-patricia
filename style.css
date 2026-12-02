@@ -54,6 +54,23 @@ body {
   box-shadow: 0 -2px 0 0 #f2d36b, 0 2px 0 0 #f2d36b, -2px 0 0 0 #f2d36b, 2px 0 0 0 #f2d36b;
 }
 #pantalla-completa:hover, #silencio:hover { background: #26305f; }
+#vales {
+  position: absolute;
+  top: 4px;
+  right: 88px;
+  z-index: 2;
+  height: 34px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  color: #f2d36b;
+  background: rgba(27, 31, 59, 0.9);
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 -2px 0 0 #f2d36b, 0 2px 0 0 #f2d36b, -2px 0 0 0 #f2d36b, 2px 0 0 0 #f2d36b;
+}
+#vales:hover { background: #26305f; }
+#vales[hidden], body.jugando #vales { display: none; }
 #silencio {
   position: absolute;
   top: 4px;

@@ -218,6 +218,15 @@
   // vale nuevo por entregar: el primero cuyo día ya se ha jugado y que aún no ha llegado
   const valeNuevo = () => Dias.vales().find((v) => !vales.llegados.includes(v.id) && Dias.estado(v.tras) === 'abierta') || null;
   let regaloCerca = false, modalAntes = false;
+  // Botón VALES (arriba): lista los vales que ya ha abierto; solo se ve cuando hay alguno
+  const botonVales = document.getElementById('vales');
+  function actualizarBotonVales() { botonVales.hidden = vales.abiertos.length === 0; }
+  botonVales.addEventListener('click', () => {
+    botonVales.blur();
+    const mios = Dias.vales().filter((v) => vales.abiertos.includes(v.id));
+    if (!mios.length) return;
+    Dias.mostrarTexto('Vales', `Tus vales (${mios.length})`, mios.map((v) => '• ' + v.titulo).join('\n\n'));
+  });
   // trineo: cruza la pantalla de izquierda a derecha, suelta el regalo (con paracaídas) sobre la entrada y se va
   const DUR_SANTA = 7.5;
   function lanzarSanta() {
@@ -259,7 +268,7 @@
     if (!vale) return;
     const ok = Dias.abrirExtra('regalo', {
       vale, sinCompletado: true, etiqueta: 'Vale', tituloFinal: vale.titulo, recompensa: vale.texto,   // el vale no se ve hasta abrir el regalo
-      alCompletar() { if (!vales.abiertos.includes(id)) { vales.abiertos.push(id); guardarVales(); } }
+      alCompletar() { if (!vales.abiertos.includes(id)) { vales.abiertos.push(id); guardarVales(); actualizarBotonVales(); } }
     });
     if (ok) Sonido.efecto('abrir');
   }
@@ -502,6 +511,7 @@
   }
   requestAnimationFrame(bucle);
 
+  actualizarBotonVales();
   Dias.cargar().then(() => {
     // En modo debug, ?abrir=N abre esa puerta al cargar (para probar contenido).
     const abrir = parseInt(new URLSearchParams(location.search).get('abrir'), 10);
