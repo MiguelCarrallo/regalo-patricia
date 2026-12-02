@@ -234,13 +234,13 @@ const Dias = (() => {
   // Mensaje del modal al terminar (o saltar) el minijuego.
   function mostrarRecompensa(n, entrada) {
     $('modal-dia').textContent = n ? `Día ${n}` : (entrada.etiqueta || 'Extra');
-    $('modal-titulo').textContent = entrada.titulo || `Día ${n}`;
+    $('modal-titulo').textContent = entrada.tituloFinal || entrada.titulo || `Día ${n}`;   // tituloFinal: título que solo se ve en la recompensa
     const foto = $('modal-foto');
     foto.classList.add('oculto');
     const cabecera = entrada.sinCompletado ? '' : '¡Completado!';      // el final del día 24 va sin él
     $('modal-texto').textContent = [cabecera, entrada.recompensa || ''].filter(Boolean).join('\n');
     if (entrada.foto) {                                  // foto opcional bajo el mensaje (p. ej., el final del día 24)
-      foto.alt = entrada.titulo || '';
+      foto.alt = entrada.tituloFinal || entrada.titulo || '';
       foto.onerror = () => foto.classList.add('oculto');
       foto.src = entrada.foto;
       foto.classList.remove('oculto');

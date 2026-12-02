@@ -258,7 +258,7 @@
     const id = regaloEnSuelo(), vale = Dias.vales().find((v) => v.id === id);
     if (!vale) return;
     const ok = Dias.abrirExtra('regalo', {
-      vale, sinCompletado: true, etiqueta: 'Vale', titulo: vale.titulo, recompensa: vale.texto,
+      vale, sinCompletado: true, etiqueta: 'Vale', tituloFinal: vale.titulo, recompensa: vale.texto,   // el vale no se ve hasta abrir el regalo
       alCompletar() { if (!vales.abiertos.includes(id)) { vales.abiertos.push(id); guardarVales(); } }
     });
     if (ok) Sonido.efecto('abrir');
