@@ -44,7 +44,7 @@ window.JUEGOS['dia23-estrella'] = {
       maria: { nombre: 'MARÍA', retrato: 'maria' }, yago: { nombre: 'YAGO', retrato: 'yago' }, patricia: { nombre: 'PATRICIA', retrato: 'patricia' }
     };
     const CHARLAS_BASE = {
-      pablito: [['pablito', '¡Patricia! He sacado a pasear a Tibu, a Tomás (sí, es chica) y a Casba por el edificio.'], ['patricia', '¡¿Pablito?! ¿Tú aquí? ¿Y las tortugas?'], ['pablito', '¡Todos quieren ver la estrella! Sube tú, que nosotros vamos despacito.']],
+      pablito: [['pablito', '¡Patricia! He sacado a pasear a Tibu, a Tomás (sí, es chica) y a Casba por el edificio. Misil y Mitocondria, las peques, se han quedado durmiendo.'], ['patricia', '¡¿Pablito?! ¿Tú aquí? ¿Y las tortugas?'], ['pablito', '¡Todos quieren ver la estrella! Sube tú, que nosotros vamos despacito.']],
       javi: [['javi', '¡Hombre, la dueña de la casa! Llegas justo a tiempo.'], ['patricia', '¡¿Javi?! ¿Tú qué haces aquí?'], ['javi', 'Suri me ha arrastrado hasta aquí, ya ves. Sigue subiendo, que no he venido solo.']],
       ono: [['ono', '¿Qué pasa, hermana? ¿Pensabas que te librabas de mí en Navidad?'], ['patricia', '¡¿Ono?! ¿Tú también estás aquí?'], ['ono', '¡Claro! No me perdería la Nochebuena en casa. ¡Corre, que te esperan arriba!']],
       maria: [['maria', '¡Sorpresa, Patricia!'], ['patricia', '¡¿Mamá?! ¿Pero qué haces tú aquí?'], ['maria', '¡Hemos venido a pasar la Nochebuena contigo! Hasta Holly ha querido subir. Sigue, que falta poco.']],
