@@ -36,6 +36,9 @@ Se pueden jugar siempre, también antes de diciembre. Su contenido está en `dia
 
 Cómo funciona cada uno está en `MINIJUEGOS.md`.
 
+## Fotos de las recompensas
+Las fotos van en `fotos/` (JPG de unos 720 px) y se enlazan con el campo `foto` de cada día en `dias.json`; salen bajo el mensaje de la recompensa, con marco dorado y sin salirse de la caja si son verticales.
+
 ## Contenido (`dias.json`)
 Cada día tiene `dia`, `tipo`, `titulo` y según el tipo:
 
