@@ -381,6 +381,7 @@
     }
     for (let n = 1; n <= Dias.TOTAL; n++) Edificio.dibujarHalo(ctx, n, Dias.estado(n), cam, t);
     for (let n = 1; n <= Dias.TOTAL; n++) Edificio.dibujarPuerta(ctx, n, Dias.estado(n), cam, t, sacudidas[n]);
+    Edificio.dibujarConeja(ctx, cam, t, jug.planta === Edificio.CONEJA.planta && Math.abs(jug.x - Edificio.CONEJA.x) < 56);
     Sprites.mesaCanelones(ctx, mesaX(), sueloY(0) - cam, t);
     Sprites.ventanillaBocadillos(ctx, BOCATA_X, sueloY(0) - cam, t);
     Sprites.personaje(ctx, Math.round(jug.x), Math.round(jug.y) - cam, jug.dir, jug.modo,

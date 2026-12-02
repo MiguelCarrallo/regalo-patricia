@@ -74,5 +74,7 @@ El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll.
 ## Detalles escondidos
 - El cartel «CASA DE LOS CA-CAS» del tejado (apellido familiar de Patricia) se dibuja en `crearFondo` de `js/edificio.js`; el día 23 los CA-CAS también salen en un saludo y en la recompensa (`dias.json`).
 
+- La coneja rosa del balcón de la planta 3 (personaje original) saluda y enseña un corazón cuando Patricia pasa cerca; está en `dibujarConeja` de `js/edificio.js`.
+
 ## Créditos
 Este calendario está adaptado del proyecto original **calendario-adviento** de Diego Porras Arce: <https://github.com/diegoporrasarce/calendario-adviento>. De él salen la idea, el estilo de píxel gordo y la estructura del edificio con sus 24 puertas; los textos, las fotos, los personajes y los minijuegos de esta versión se han hecho para Patricia.

@@ -313,6 +313,45 @@ const Edificio = (() => {
     Sprites.numero(ctx, n, d.cx + sx, py + 1, colorNum);
   }
 
+
+  /* ---------- La coneja del balcón (personaje original): saluda desde la ventana de la planta 3 ---------- */
+  const CONEJA = { planta: 3, x: X0 + 2 * CELDA };           // centro de la ventana de la columna 2
+  function dibujarConeja(ctx, camY, t, saluda) {
+    const cx = CONEJA.x, fy = sueloY(CONEJA.planta) - 14 - camY;    // pies: a la altura del alféizar
+    if (fy < -50 || fy > ALTO + 20) return;
+    const R = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
+    const ROSA = '#f4a6c8', CLARO = '#ffd0e4', OSC = '#d9709e', ORO = '#ffd24a';
+    const ola = Math.floor(t * (saluda ? 5 : 2.5)) % 2;
+    // orejas largas con el interior más oscuro (una se dobla un poco al saludar)
+    R(ROSA, cx - 5, fy - 24, 3, 10); R(OSC, cx - 4, fy - 23, 1, 8);
+    R(ROSA, cx + 2 + (ola && saluda ? 1 : 0), fy - 24 + (ola && saluda ? 1 : 0), 3, 10); R(OSC, cx + 3 + (ola && saluda ? 1 : 0), fy - 23 + (ola && saluda ? 1 : 0), 1, 8);
+    // cabeza, mofletes y cara
+    R(ROSA, cx - 5, fy - 15, 10, 8); R(CLARO, cx - 4, fy - 15, 8, 2); R(OSC, cx - 5, fy - 10, 2, 2); R(OSC, cx + 3, fy - 10, 2, 2);
+    R('#16161c', cx - 3, fy - 12, 1, 2); R('#16161c', cx + 2, fy - 12, 1, 2);                 // ojos
+    R('#16161c', cx - 4, fy - 13, 1, 1); R('#16161c', cx + 3, fy - 13, 1, 1);                 // pestañas
+    R(OSC, cx - 1, fy - 10, 2, 1); R('#c2338a', cx - 1, fy - 8, 2, 1);                        // nariz y sonrisa
+    // tiara dorada
+    R(ORO, cx - 3, fy - 16, 6, 1); R(ORO, cx - 3, fy - 17, 1, 1); R(ORO, cx, fy - 18, 1, 2); R(ORO, cx + 2, fy - 17, 1, 1);
+    // cuello con collar de perlas y vestido rosa fuerte
+    R(ROSA, cx - 3, fy - 7, 6, 2); R(CLARO, cx - 3, fy - 6, 1, 1); R(CLARO, cx, fy - 6, 1, 1); R(CLARO, cx + 2, fy - 6, 1, 1);
+    R('#c2338a', cx - 5, fy - 5, 10, 5);
+    // brazos: uno apoyado en la barandilla y otro saludando
+    R(ROSA, cx - 8, fy - 4, 3, 2);
+    if (ola) { R(ROSA, cx + 5, fy - 10, 2, 6); R(CLARO, cx + 5, fy - 12, 3, 3); }
+    else { R(ROSA, cx + 6, fy - 9, 2, 5); R(CLARO, cx + 7, fy - 11, 3, 3); }
+    // balcón: barandilla de hierro con nieve y losa de piedra
+    R('#2b2b36', cx - 15, fy - 4, 30, 2);
+    for (let x = cx - 15; x < cx + 15; x += 4) R('#2b2b36', x, fy - 4, 1, 4);
+    R('#f4f8ff', cx - 15, fy - 5, 30, 1);
+    R('#cfc8bd', cx - 17, fy, 34, 3); R('#8c857b', cx - 17, fy + 2, 34, 1); R('#f4f8ff', cx - 17, fy - 1, 34, 1);
+    // si Patricia pasa cerca: bocadillo con un corazón
+    if (saluda) {
+      const by = fy - 28 + (Math.floor(t * 2) % 2);
+      R('#16161c', cx + 10, by - 1, 13, 12); R("#ffffff", cx + 11, by, 11, 10); R("#ffffff", cx + 11, by + 10, 3, 2);
+      R('#e8384f', cx + 13, by + 2, 3, 2); R('#e8384f', cx + 17, by + 2, 3, 2); R('#e8384f', cx + 13, by + 4, 7, 2); R('#e8384f', cx + 14, by + 6, 5, 1); R('#e8384f', cx + 15, by + 7, 3, 1);
+    }
+  }
+
   function dibujarFlecha(ctx, cx, y, t) {
     const o = Math.round(Math.sin(t * 6));
     ctx.fillStyle = '#fff';
@@ -323,7 +362,7 @@ const Edificio = (() => {
 
   return {
     ANCHO, ALTO, MUNDO_ALTO, PLANTAS, CIELO, X0, X1, X_ESCALERA, X_MIN, X_MAX, PUERTA_W, CHIMENEA_X,
-    sueloY, puerta, dibujarEdificio, dibujarHalo, dibujarPuerta, dibujarFlecha,
+    sueloY, puerta, dibujarEdificio, dibujarHalo, dibujarPuerta, dibujarFlecha, dibujarConeja, CONEJA,
     // dibujo estático del edificio (320 x MUNDO_ALTO, fondo transparente), para reutilizarlo en los minijuegos
     imagenFondo: () => fondo || (fondo = crearFondo())
   };
