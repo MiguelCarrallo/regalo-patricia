@@ -6,7 +6,9 @@
       Si se cae por un hueco, vuelve a subir en el tejado siguiente (y pierde 2 regalos); si choca con una chimenea,
       se para hasta que salta. No se puede perder.
    3) Al final le alcanza: el Grinch se rinde, se quita la máscara… y era el autor del calendario disfrazado.
-      Diálogo con su retrato (líneas en dias.json: "dialogoFinal"; nombre en "autor") y, al terminar, se gana. */
+      Diálogo con su retrato (líneas en dias.json: "dialogoFinal"; nombre en "autor").
+   4) Fiesta final: todos saltando de alegría (Patricia, las mascotas, Papá Noel y el autor), fuegos artificiales,
+      confeti y la estrella brillando; al terminar (o al tocar), se gana. */
 window.JUEGOS = window.JUEGOS || {};
 window.JUEGOS['dia24-persecucion'] = {
   iniciarJuego(contenedor, alTerminar, datos) {
@@ -60,7 +62,7 @@ window.JUEGOS['dia24-persecucion'] = {
     const tejadoEn = (x) => tejados.find((t) => x >= t.x0 && x <= t.x1);
     const faseEn = (x) => { const i = limites.findIndex((l) => x < l); return i < 0 ? FASES.length - 1 : i; };
 
-    let estado, reloj, jug, ladron, regalos, cogidos, camara, cartel, saco, linea, letras, nieve, parpadeo, avisoFinal;
+    let fuegos, chispas, confeti, proxFuego, estado, reloj, jug, ladron, regalos, cogidos, camara, cartel, saco, linea, letras, nieve, parpadeo, avisoFinal;
 
     function reiniciar() {
       estado = 'intro'; reloj = 0; cogidos = 0; cartel = null; linea = 0; letras = 0; parpadeo = 0; avisoFinal = false;
@@ -69,7 +71,7 @@ window.JUEGOS['dia24-persecucion'] = {
       saco = { x: 250, y: 150, visible: true };
       regalos = regalosMapa.map((r) => ({ ...r, cogido: false, caido: 0 }));
       for (const t of tejados) for (const c of t.chimeneas) c.tocada = false;
-      camara = 0;
+      camara = 0; fuegos = []; chispas = []; confeti = []; proxFuego = 0;
       nieve = Array.from({ length: 50 }, () => ({ x: Math.random() * 700, y: Math.random() * 260, v: 12 + Math.random() * 18 }));
     }
 
@@ -92,11 +94,87 @@ window.JUEGOS['dia24-persecucion'] = {
         if (pulsa) {
           if (letras < t.length) letras = t.length;
           else if (linea < LINEAS.length - 1) { linea++; letras = 0; Sonido.efecto('carta'); }
-          else { estado = 'fin'; reloj = 0; Sonido.efecto('completar'); }
+          else { estado = 'fiesta'; reloj = 0; Sonido.efecto('completar'); }
         }
         return;
       }
+      if (estado === 'fiesta') return fiesta(dt, pulsa);
       if (estado === 'fin' && reloj > 0.6) api.ganar();
+    }
+
+    // ---------- Fiesta final: todos saltando, fuegos artificiales y la estrella brillando ----------
+    const DUR_FIESTA = 11;
+    const COLORES_FUEGO = ['#ff5a5a', '#ffe27a', '#7ad0ff', '#9cff8a', '#e6c8ff', '#ffffff', '#f08a2c'];
+    function fiesta(dt, pulsa) {
+      proxFuego -= dt;
+      if (proxFuego <= 0) {
+        proxFuego = 0.25 + Math.random() * 0.4;
+        fuegos.push({ x: 30 + Math.random() * 260, objetivo: 22 + Math.random() * 70, t: 0, color: COLORES_FUEGO[Math.floor(Math.random() * COLORES_FUEGO.length)], estallado: false });
+      }
+      for (let i = fuegos.length - 1; i >= 0; i--) {
+        const f = fuegos[i]; f.t += dt;
+        if (!f.estallado && f.t >= 0.7) {
+          f.estallado = true; f.t = 0; Sonido.efecto('coger');
+          const n = 28;
+          for (let k = 0; k < n; k++) {
+            const a = k / n * Math.PI * 2, v = 34 + (k % 2) * 18;
+            chispas.push({ x: f.x, y: f.objetivo, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1.3, c: k % 5 === 0 ? '#ffffff' : f.color });
+          }
+        }
+        if (f.estallado && f.t > 0.1) fuegos.splice(i, 1);
+      }
+      for (let i = chispas.length - 1; i >= 0; i--) {
+        const c = chispas[i]; c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 18 * dt; c.vx *= 1 - 0.8 * dt; c.vida -= dt;
+        if (c.vida <= 0) chispas.splice(i, 1);
+      }
+      if (reloj < 0.4 && confeti.length === 0) {
+        for (let i = 0; i < 70; i++) confeti.push({ x: Math.random() * 320, y: -Math.random() * 100, v: 18 + Math.random() * 26, f: Math.random() * 6, c: COLORES_FUEGO[i % COLORES_FUEGO.length] });
+      }
+      for (const c of confeti) { c.y += c.v * dt; if (c.y > 250) { c.y = -4; c.x = Math.random() * 320; } }
+      if ((pulsa && reloj > 3.5) || reloj > DUR_FIESTA) { estado = 'fin'; reloj = 0; }
+    }
+
+    function dibujarFiesta(ctx, api, d) {
+      const t = api.t, W = d.W, H = d.H, suelo = Math.round(H * 0.84);
+      Comun.fondoNoche(ctx, t, api.alto, api.ancho);
+      ctx.save(); ctx.scale(d.K, d.K);
+      // ciudad lejana
+      for (let i = 0; i * 34 < W + 34; i++) {
+        const alto = 26 + ((i * 37) % 5) * 11;
+        r(ctx, '#1b2245', i * 34, suelo - alto, 30, alto + 40);
+        for (let wy = suelo - alto + 6; wy < suelo; wy += 9) if ((i * 13 + wy) % 4 === 0) r(ctx, '#ffd98a', i * 34 + 6 + ((i + wy) % 3) * 8, wy, 3, 3);
+      }
+      // la estrella, grande y brillante, con halo tramado y rayos que laten
+      const sx = Math.round(W / 2), sy = Math.round(H * 0.3), pulso = 0.5 + 0.5 * Math.sin(t * 3);
+      Sprites.tramar(ctx, sx - 46, sy - 46, 92, 92, '#ffe27a', (x, y) => 0.55 * (1 - Math.hypot(x - sx, y - sy) / 46) * (0.7 + 0.3 * pulso));
+      const largo = 20 + Math.round(pulso * 8);
+      r(ctx, '#ffe27a', sx - 1, sy - largo, 3, largo * 2); r(ctx, '#ffe27a', sx - largo, sy - 1, largo * 2, 3);
+      for (let k = 1; k < largo * 0.6; k++) { r(ctx, '#fff3b0', sx + k, sy + k, 1, 1); r(ctx, '#fff3b0', sx - k, sy - k, 1, 1); r(ctx, '#fff3b0', sx + k, sy - k, 1, 1); r(ctx, '#fff3b0', sx - k, sy + k, 1, 1); }
+      ctx.fillStyle = '#f2c94c'; Sprites.disco(ctx, sx, sy, 9); ctx.fillStyle = '#ffe27a'; Sprites.disco(ctx, sx, sy, 7); ctx.fillStyle = '#ffffff'; Sprites.disco(ctx, sx - 2, sy - 2, 3);
+      // cohetes y chispas
+      for (const f of fuegos) if (!f.estallado) { const y = suelo - (suelo - f.objetivo) * Math.min(1, f.t / 0.7); r(ctx, '#ffe27a', f.x, y, 2, 3); r(ctx, '#f08a2c', f.x, y + 3, 1, 2); }
+      for (const c of chispas) { const a = Math.min(1, c.vida * 1.4); ctx.globalAlpha = a; r(ctx, c.c, c.x, c.y, a > 0.5 ? 2 : 1, a > 0.5 ? 2 : 1); }
+      ctx.globalAlpha = 1;
+      // suelo nevado
+      r(ctx, C.nieve2, 0, suelo, W, H - suelo); r(ctx, C.nieve, 0, suelo, W, 2);
+      for (let x = 0; x < W; x += 4) r(ctx, C.nieve3, x + ((x / 4) % 2) * 2, suelo + 4 + ((x * 7) % 3), 2, 1);
+      // todos saltando de alegría
+      const reparto = ['patricia', 'lambin', 'holly', 'noel', 'suri', 'autor'];
+      const sep = Math.min(48, (W - 40) / (reparto.length - 1)), x0 = Math.round(W / 2 - sep * (reparto.length - 1) / 2);
+      reparto.forEach((quien, i) => {
+        const x = Math.round(x0 + i * sep), alto = Math.abs(Math.sin(t * 3.4 + i * 0.9)) * 14, y = Math.round(suelo + 16 - alto);
+        r(ctx, '#00000030', x - 7, suelo + 16, 14, 2);
+        if (quien === 'patricia') Sprites.personaje(ctx, x, y, 1, 'idle', t);
+        else if (quien === 'noel') Sprites.papaNoel(ctx, x, y, -1, false, t);
+        else if (quien === 'autor') ladronSprite(ctx, x, y, -1, 'quieto', t, false, 0, 1);
+        else Comun.mascota(ctx, quien, x, y, i % 2 ? -1 : 1, t, 'quieta');
+      });
+      for (const c of confeti) r(ctx, c.c, Math.round(c.x + Math.sin(t * 2 + c.f) * 4), Math.round(c.y), 2, 2);
+      ctx.restore();
+      // rótulo
+      const e = api.textoEscala, rot = String(datos && datos.titulo || '¡Feliz Nochebuena!').toUpperCase();
+      const es = Comun.medir(rot, e + 2) + 16 <= api.ancho ? e + 2 : e + 1;
+      texto(ctx, rot, Math.floor(api.ancho / 2), 14, Math.floor(t * 2) % 2 ? C.oroClaro : C.nieve, { escala: es, centro: true, sombra: C.rojoOsc });
     }
 
     function intro(dt, pulsa) {
@@ -300,6 +378,7 @@ window.JUEGOS['dia24-persecucion'] = {
 
     function dibujar(ctx, api) {
       const d = disposicion(api), t = api.t, e = api.textoEscala;
+      if (estado === 'fiesta' || estado === 'fin') return dibujarFiesta(ctx, api, d);
       // cámara: la chica al 30 % del ancho; en las escenas, entre los dos
       const objetivo = estado === 'carrera' ? jug.x - d.W * 0.3 : estado === 'intro' ? 0 : (jug.x + ladron.x) / 2 - d.W / 2;
       camara += (objetivo - camara) * (estado === 'carrera' ? 1 : 0.08);
@@ -382,7 +461,8 @@ window.JUEGOS['dia24-persecucion'] = {
       }
     }
 
-    // Solo en modo debug: estado para las pruebas automáticas
+    // Solo en modo debug: estado para las pruebas automáticas (y persecucionIr para saltar a un estado)
+    if (Dias.debug) window.persecucionIr = (nuevo) => { estado = nuevo; reloj = 0; linea = 0; letras = 0; };
     if (Dias.debug) window.persecucionDebug = () => {
       const t = tejadoEn(jug.x) || null, sig = tejados.find((q) => q.x0 > jug.x) || null;
       const chim = t ? t.chimeneas.filter((c) => !c.decor && c.x > jug.x - 2).map((c) => ({ x: c.x, w: c.w, h: c.h })) : [];

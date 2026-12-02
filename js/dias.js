@@ -19,6 +19,7 @@ const Dias = (() => {
 
   let datos = [];                 // entradas de dias.json
   let bienvenida = null;          // lo que cuenta el muñeco de nieve (dias.json → bienvenida)
+  let vales = [];                 // vales de los regalos de Papá Noel (dias.json → vales)
   let extras = {};                // juegos extra (dias.json → canelones, bocadillo): se pueden jugar cualquier día
   let abiertas = new Set(leerProgreso());
   let modalAbierto = false;
@@ -92,7 +93,8 @@ const Dias = (() => {
     const json = await resp.json();
     datos = Array.isArray(json.dias) ? json.dias : [];
     bienvenida = json.bienvenida || null;
-    extras = { canelones: json.canelones || null, bocadillo: json.bocadillo || null, parque: json.parque || null, agility: json.agility || null };
+    extras = { canelones: json.canelones || null, bocadillo: json.bocadillo || null, parque: json.parque || null, agility: json.agility || null, regalo: json.regalo || null };
+    vales = Array.isArray(json.vales) ? json.vales : [];
   }
 
   /* ---------- Modal ---------- */
@@ -259,6 +261,7 @@ const Dias = (() => {
         if (miFicha !== ficha) return;
         if (n > 0) marcarAbierta(n);     // n = 0: juego extra (no es ninguna de las 24 puertas)
         quitarMinijuego();
+        if (entrada.alCompletar) entrada.alCompletar();
         mostrarRecompensa(n, entrada);
       }, entrada);
     }).catch((err) => {
@@ -284,9 +287,10 @@ const Dias = (() => {
 
   // Juegos extra (los canelones en la calle; el bocadillo en la ventanilla de la planta baja):
   // disponibles siempre, también antes del 1 de diciembre. No cuentan como ninguna puerta.
-  function abrirExtra(nombre) {
+  // `adicional` se mezcla con los datos del extra (p. ej., el vale del regalo y alCompletar, que se llama al ganar)
+  function abrirExtra(nombre, adicional) {
     if (modalAbierto || !extras[nombre]) return false;
-    abrirMinijuego(0, extras[nombre], ++ficha);
+    abrirMinijuego(0, Object.assign({}, extras[nombre], adicional || {}), ++ficha);
     modalAbierto = true;
     return true;
   }
@@ -365,6 +369,6 @@ const Dias = (() => {
 
   return {
     TOTAL, debug, diaActual, cargar, estado, info, abrirPuerta, cerrarModal,
-    hayModal: () => modalAbierto, hayDialogo: () => !!dialogo, avanzarDialogo, hablarMuneco, munecoVisto, guardarDato, dato, abrirExtra, cambiarExtra
+    hayModal: () => modalAbierto, hayDialogo: () => !!dialogo, avanzarDialogo, hablarMuneco, munecoVisto, guardarDato, dato, abrirExtra, cambiarExtra, vales: () => vales
   };
 })();

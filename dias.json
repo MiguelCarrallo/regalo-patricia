@@ -47,7 +47,7 @@
     { "dia": 6, "tipo": "minijuego", "titulo": "Sube la escalera", "juego": "dia06-escalera", "recompensa": "¡Feliz sexto día de diciembre! Seis pisos al ritmo de las campanas… Ya conoces tu casa de arriba abajo." },
     { "dia": 7, "tipo": "minijuego", "titulo": "Muñeco de nieve", "juego": "dia07-muneco", "recompensa": "¡Feliz séptimo día de diciembre! Ya tienes un muñeco de nieve nuevo: se queda en el jardín de casa, tal y como lo has hecho. Cuídalo, que no se derrita. ¡Lambin ya lo ha olido de arriba abajo!" },
     { "dia": 8, "tipo": "minijuego", "titulo": "Encuentra a Holly", "juego": "dia08-gato", "recompensa": "¡Feliz octavo día de diciembre! Holly se ha hecho la escondida, pero ya la has pillado. Seguro que mañana vuelve a colarse donde no debe." },
-    { "dia": 9, "tipo": "minijuego", "titulo": "Chocolate caliente", "juego": "dia09-chocolate", "recompensa": "¡Feliz noveno día de diciembre! Un chocolate con nata y nubes preparado como una auténtica chef. Hoy te toca descansar con una taza bien calentita. ¡Suri ya ronda por si cae un poco de nata!" },
+    { "dia": 9, "tipo": "minijuego", "titulo": "Chocolate caliente", "juego": "dia09-chocolate", "recompensa": "¡Feliz noveno día de diciembre! Un chocolate con nata y nubes preparado como una auténtica chef. Hoy te toca descansar con una taza bien calentita. ¡Suri ya ronda por si cae un poco de nata! Y fíjate en el cocinero de la esquina: dicen que anda preparando una cena muy especial." },
     { "dia": 10, "tipo": "minijuego", "titulo": "Adivina la palabra", "juego": "dia10-palabra", "palabra": "NIEVE", "recompensa": "¡Feliz décimo día de diciembre! NIEVE: la palabra más bonita del invierno. Que no falte en estas fiestas… ni los abrazos para entrar en calor. ¡Y los de Yago, María, Ono, Javi y Pablito, claro!" },
     { "dia": 11, "tipo": "minijuego", "titulo": "Decorar el árbol", "juego": "dia11-arbol", "recompensa": "¡Feliz undécimo día de diciembre! El árbol del portal ha quedado precioso… aunque, ¿no has notado que algo ha temblado? Mañana lo sabremos." },
     { "dia": 12, "tipo": "minijuego", "titulo": "¡Salva la Navidad!", "juego": "dia12-terremoto", "recompensa": "¡Feliz duodécimo día de diciembre! Menudo susto: el edificio tembló, se vino abajo… y aun así rescataste todos los regalos. La Navidad sigue en pie, ¡y el edificio también!" },
@@ -63,5 +63,44 @@
     { "dia": 22, "tipo": "minijuego", "titulo": "Reparte los regalos", "juego": "dia22-regalos", "recompensa": "¡Feliz vigesimosegundo día de diciembre! Puntería de Papá Noel: cinco regalos por la chimenea." },
     { "dia": 23, "tipo": "minijuego", "titulo": "La estrella del tejado", "juego": "dia23-estrella", "saludos": ["¡BUENAS NOCHES, PATRICIA!", "¡QUÉ ESTRELLA TAN BONITA!", "¡MENOS MAL QUE SALVASTE LA NAVIDAD!", "¡LOS CA-CAS TE QUIEREN MUCHO!", "¡FELICES FIESTAS! ¡MIAU!", "¡SUBE, QUE EL TEJADO TE ESPERA!"], "recompensa": "¡Feliz vigesimotercer día de diciembre! La estrella ya brilla en lo alto del edificio. Y la casa entera, los CA-CAS al completo, te manda un abrazo enorme. Mañana… la última puerta." },
     { "dia": 24, "tipo": "minijuego", "titulo": "¡Feliz Nochebuena!", "juego": "dia24-persecucion", "autor": "Miguel", "dialogoFinal": ["¡Vale, vale! Me has pillado…", "No era un ladrón de verdad: soy Miguel, y solo quería regalarte una última aventura antes de Nochebuena.", "Los regalos siempre fueron para ti. ¡Feliz Navidad, Patricia!"], "recompensa": "¡Te quiero mucho! ¡Feliz Navidad!", "foto": "fotos/corazon.svg", "sinCompletado": true}
+  ],
+  "regalo": {
+    "titulo": "¡Un regalo de Papá Noel!",
+    "etiqueta": "Regalo",
+    "juego": "extra-regalo",
+    "instruccion": "RASCA EL PAPEL DE REGALO PARA ABRIRLO. CON EL RATÓN O EL DEDO, ARRASTRA; CON EL TECLADO, FLECHAS Y ESPACIO.",
+    "recompensa": "¡Un vale de regalo!"
+  },
+  "vales": [
+    {
+      "id": "paseo",
+      "tras": 7,
+      "titulo": "Vale por un paseo por el parque",
+      "texto": "¡Es un vale! Un paseo tranquilo por el parque, sin prisas, con Lambin si quiere venir. Se canjea cuando tú quieras."
+    },
+    {
+      "id": "churros",
+      "tras": 9,
+      "titulo": "Vale por un chocolate calentito con churros",
+      "texto": "¡Es un vale! Un chocolate calentito con churros, de los de mojar hasta el fondo de la taza. Se canjea cuando tú quieras."
+    },
+    {
+      "id": "luces",
+      "tras": 11,
+      "titulo": "Vale para ir a ver las luces de Navidad",
+      "texto": "¡Es un vale! Una vuelta para ver las luces de Navidad, bien abrigados y de la mano. Se canjea cuando tú quieras."
+    },
+    {
+      "id": "cena",
+      "tras": 17,
+      "titulo": "Vale por una cena",
+      "texto": "¡Es un vale! Una cena para los dos, con el chef de la casa en los fogones. Se canjea cuando tú quieras."
+    },
+    {
+      "id": "bici",
+      "tras": 21,
+      "titulo": "Vale por una ruta en bici",
+      "texto": "¡Es un vale! Una ruta en bici, tú marcas el ritmo y la carretera. Se canjea cuando tú quieras."
+    }
   ]
 }

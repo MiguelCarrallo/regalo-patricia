@@ -185,7 +185,8 @@
   /* ---------- Personaje y cámara ---------- */
   const jug = { x: 80, planta: 0, y: sueloY(0), dir: 1, modo: 'idle', t: 0, enEscalera: false, tEscalera: 0 };
   // La cámara sigue al personaje; el pie queda al ~70% de la altura visible.
-  const objetivoCamara = () => Math.max(Math.min(0, MUNDO_ALTO - H), Math.min(MUNDO_ALTO - H, jug.y - H * 0.7));
+  let santa = null;                        // animación del trineo de Papá Noel (ver más abajo)
+  const objetivoCamara = () => santa ? MUNDO_ALTO - H : Math.max(Math.min(0, MUNDO_ALTO - H), Math.min(MUNDO_ALTO - H, jug.y - H * 0.7));
   let camY = objetivoCamara();
   const sacudidas = {};
   let puertaCercana = 0;
@@ -201,6 +202,42 @@
   const BOCATA_X = 148;
   const CLAVE_BOCADILLO = Dias.debug ? 'adviento.bocadillo.debug' : 'adviento.bocadillo';
   const bocadilloProbado = () => { try { return localStorage.getItem(CLAVE_BOCADILLO) !== null; } catch (e) { return true; } };
+
+  /* ---------- Regalos de Papá Noel: tras algunos días pasa en trineo y deja un regalo grande en la entrada ---------- */
+  const GIFT_X = 92;                       // entre las puertas 1 y 2, en la planta baja
+  const CLAVE_VALES = Dias.debug ? 'adviento.vales.debug' : 'adviento.vales';
+  function leerVales() {
+    try {
+      const v = JSON.parse(localStorage.getItem(CLAVE_VALES) || '{}');
+      return { llegados: Array.isArray(v.llegados) ? v.llegados : [], abiertos: Array.isArray(v.abiertos) ? v.abiertos : [] };
+    } catch (e) { return { llegados: [], abiertos: [] }; }
+  }
+  let vales = leerVales();
+  const guardarVales = () => { try { localStorage.setItem(CLAVE_VALES, JSON.stringify(vales)); } catch (e) { /* sin almacenamiento */ } };
+  const regaloEnSuelo = () => vales.llegados.find((id) => !vales.abiertos.includes(id)) || null;
+  // vale nuevo por entregar: el primero cuyo día ya se ha jugado y que aún no ha llegado
+  const valeNuevo = () => Dias.vales().find((v) => !vales.llegados.includes(v.id) && Dias.estado(v.tras) === 'abierta') || null;
+  let regaloCerca = false, modalAntes = false;
+  // trineo: cruza la pantalla de izquierda a derecha, suelta el regalo (con paracaídas) sobre la entrada y se va
+  const DUR_SANTA = 7.5;
+  function lanzarSanta() {
+    const v = valeNuevo();
+    if (!v || santa || regaloEnSuelo() || Dias.hayModal()) return;
+    santa = { t: 0, vale: v, soltado: false, caida: 0 };
+    Sonido.efecto('abrir');
+  }
+  function actualizarSanta(dt) {
+    if (!santa) return;
+    santa.t += dt;
+    const xs = santaX();
+    if (!santa.soltado && xs >= GIFT_X + ox - 14) { santa.soltado = true; Sonido.efecto('completar'); }
+    if (santa.soltado) santa.caida += dt;
+    if (santa.soltado && santa.caida >= 1.6 && !vales.llegados.includes(santa.vale.id)) {
+      vales.llegados.push(santa.vale.id); guardarVales();
+    }
+    if (santa.t >= DUR_SANTA) { santa = null; avisar('Papá Noel ha dejado un regalo en la entrada'); }
+  }
+  const santaX = () => -80 + (W + 160) * Math.min(1, santa.t / 6.2);
   let aviso = '', avisoHasta = 0;
   const VEL = 58, VEL_ESCALERA = 64;       // px/s andando y por la escalera
 
@@ -217,8 +254,18 @@
 
   function avisar(texto) { aviso = texto; avisoHasta = performance.now() + 2200; }
 
+  function abrirRegalo() {
+    const id = regaloEnSuelo(), vale = Dias.vales().find((v) => v.id === id);
+    if (!vale) return;
+    const ok = Dias.abrirExtra('regalo', {
+      vale, sinCompletado: true, etiqueta: 'Vale', titulo: vale.titulo, recompensa: vale.texto,
+      alCompletar() { if (!vales.abiertos.includes(id)) { vales.abiertos.push(id); guardarVales(); } }
+    });
+    if (ok) Sonido.efecto('abrir');
+  }
   function accion() {
-    if (Dias.hayModal() || jug.enEscalera) return;
+    if (Dias.hayModal() || jug.enEscalera || santa) return;
+    if (!puertaCercana && regaloCerca) { abrirRegalo(); return; }
     if (!puertaCercana && munecoCerca) { if (Dias.hablarMuneco()) Sonido.efecto('abrir'); return; }
     if (!puertaCercana && mesaCerca) { if (Dias.abrirExtra('canelones')) Sonido.efecto('abrir'); return; }
     if (!puertaCercana && bocataCerca) { if (Dias.abrirExtra('bocadillo')) Sonido.efecto('abrir'); return; }
@@ -250,8 +297,12 @@
   function actualizar(dt) {
     jug.t += dt;
     actualizarNoel(dt);
+    const modalAhora = Dias.hayModal();
+    if (modalAntes && !modalAhora) lanzarSanta();       // al volver de un juego, Papá Noel puede pasar por el cielo
+    modalAntes = modalAhora;
+    actualizarSanta(dt);
     for (const k in sacudidas) { sacudidas[k] -= dt; if (sacudidas[k] <= 0) delete sacudidas[k]; }
-    const bloqueado = Dias.hayModal();
+    const bloqueado = modalAhora || !!santa;
 
     const dx = bloqueado ? 0 : (teclas.derecha ? 1 : 0) - (teclas.izquierda ? 1 : 0);
     const dy = bloqueado ? 0 : (teclas.abajo ? 1 : 0) - (teclas.arriba ? 1 : 0);
@@ -296,6 +347,7 @@
     }
 
     // puerta que hay delante (o el muñeco de nieve, a la izquierda de la planta baja)
+    regaloCerca = !jug.enEscalera && jug.planta === 0 && !!regaloEnSuelo() && !santa && Math.abs(jug.x - GIFT_X) <= 14;
     munecoCerca = !jug.enEscalera && jug.planta === 0 && jug.x <= X_MIN + 14;
     mesaCerca = !jug.enEscalera && jug.planta === 0 && jug.x >= mesaX() - 14;
     bocataCerca = !jug.enEscalera && jug.planta === 0 && Math.abs(jug.x - BOCATA_X) <= 10;
@@ -307,7 +359,7 @@
       }
     }
     // En el móvil, el botón ABRIR solo se ve delante de una puerta, del muñeco de nieve o de los extras
-    if (botonAccion) botonAccion.classList.toggle('sin-accion', !(puertaCercana || munecoCerca || mesaCerca || bocataCerca));
+    if (botonAccion) botonAccion.classList.toggle('sin-accion', !(puertaCercana || regaloCerca || munecoCerca || mesaCerca || bocataCerca));
 
     camY += (objetivoCamara() - camY) * Math.min(1, dt * 6);
   }
@@ -316,6 +368,8 @@
     if (performance.now() < avisoHasta) return aviso;
     // Los controles están en la leyenda fija; aquí solo se avisa de las puertas aún cerradas.
     if (puertaCercana && Dias.estado(puertaCercana) === 'bloqueada') return `Día ${puertaCercana}: se abre el ${puertaCercana} de diciembre`;
+    if (regaloCerca && !puertaCercana) return 'Pulsa Espacio (o ABRIR) para abrir el regalo de Papá Noel';
+    if (regaloEnSuelo() && !Dias.hayModal() && !santa) return 'Papá Noel ha dejado un regalo grande en la entrada';
     if (munecoCerca && !puertaCercana) return 'Pulsa Espacio (o ABRIR) para hablar con el muñeco de nieve';
     if (mesaCerca && !puertaCercana) return 'Pulsa Espacio (o ABRIR) para comer canelones';
     if (bocataCerca && !puertaCercana) return 'Pulsa Espacio (o ABRIR) para cortar el bocadillo';
@@ -365,6 +419,33 @@
     ctx.fillStyle = '#ffffff'; ctx.fillRect(bx, by, 8, 10); ctx.fillRect(bx + 2, by + 10, 3, 2);
     ctx.fillStyle = '#c8383f'; ctx.fillRect(bx + 3, by + 2, 2, 4); ctx.fillRect(bx + 3, by + 7, 2, 2);
   }
+  // El regalo grande de la entrada (con paracaídas mientras cae). Coordenadas de la escena.
+  function dibujarRegalo(cam, t) {
+    const suelo = sueloY(0) - cam;
+    let y = suelo, cae = false;
+    if (santa && santa.soltado) {
+      const p = Math.min(1, santa.caida / 1.6);
+      y = 26 + (suelo - 26) * (1 - Math.pow(1 - p, 2)); cae = p < 1;
+    } else if (!regaloEnSuelo()) return;
+    else if (santa) return;
+    const x = GIFT_X, r = (c, a, b, w, h) => { ctx.fillStyle = c; ctx.fillRect(x + a, Math.round(y) + b, w, h); };
+    if (cae) {                                  // paracaídas
+      r('#f4f8ff', -12, -34, 24, 3); r('#c8383f', -10, -37, 20, 3); r('#c8383f', -6, -39, 12, 2);
+      r('#f4f8ff', -3, -37, 6, 3);
+      r('#8a92b0', -10, -31, 1, 15); r('#8a92b0', 9, -31, 1, 15); r('#8a92b0', 0, -31, 1, 15);
+    }
+    const dy = cae ? -2 : 0;
+    // caja con tapa y lazo, dorados y rojos; trama en el lateral
+    r('#9c2630', -11, -16 + dy, 22, 16); r('#c8383f', -11, -16 + dy, 20, 14);
+    for (let i = 0; i < 20; i += 2) r('#e8384f', -10 + i, -15 + dy + (i % 4 ? 1 : 0), 1, 1);
+    r('#9c2630', -13, -21 + dy, 26, 6); r('#c8383f', -13, -21 + dy, 24, 4);
+    r('#f2c94c', -2, -21 + dy, 4, 21); r('#ffe27a', -2, -21 + dy, 1, 21);
+    r('#f2c94c', -11, -9 + dy, 22, 3); r('#ffe27a', -11, -9 + dy, 22, 1);
+    r('#f2c94c', -7, -27 + dy, 6, 6); r('#f2c94c', 1, -27 + dy, 6, 6); r('#f08a2c', -7, -22 + dy, 6, 1); r('#f08a2c', 1, -22 + dy, 6, 1);
+    r('#ffe27a', -2, -24 + dy, 4, 4);
+    if (!cae && Math.floor(t * 3) % 2) { r('#ffffff', -15, -26, 1, 3); r('#ffffff', -16, -25, 3, 1); }
+    if (!cae && Math.floor(t * 3 + 1) % 2) { r('#ffe27a', 13, -18, 1, 3); r('#ffe27a', 12, -17, 3, 1); }
+  }
   const textoHud = { info: null, pista: null };
   function dibujar() {
     const cam = Math.round(camY);
@@ -382,6 +463,7 @@
     for (let n = 1; n <= Dias.TOTAL; n++) Edificio.dibujarHalo(ctx, n, Dias.estado(n), cam, t);
     for (let n = 1; n <= Dias.TOTAL; n++) Edificio.dibujarPuerta(ctx, n, Dias.estado(n), cam, t, sacudidas[n]);
     Edificio.dibujarConeja(ctx, cam, t, jug.planta === Edificio.CONEJA.planta && Math.abs(jug.x - Edificio.CONEJA.x) < 56);
+    dibujarRegalo(cam, t);
     Sprites.mesaCanelones(ctx, mesaX(), sueloY(0) - cam, t);
     Sprites.ventanillaBocadillos(ctx, BOCATA_X, sueloY(0) - cam, t);
     Sprites.personaje(ctx, Math.round(jug.x), Math.round(jug.y) - cam, jug.dir, jug.modo,
@@ -389,14 +471,20 @@
     if (puertaCercana) {
       const d = Edificio.puerta(puertaCercana);
       Edificio.dibujarFlecha(ctx, d.cx, d.y - cam - 51, t);
-    } else if (munecoCerca) Edificio.dibujarFlecha(ctx, MUNECO_X, sueloY(0) - cam - 40, t);
+    } else if (regaloCerca) Edificio.dibujarFlecha(ctx, GIFT_X, sueloY(0) - cam - 36, t);
+    else if (munecoCerca) Edificio.dibujarFlecha(ctx, MUNECO_X, sueloY(0) - cam - 40, t);
     else if (mesaCerca) Edificio.dibujarFlecha(ctx, mesaX(), sueloY(0) - cam - 42, t);
     else if (bocataCerca) Edificio.dibujarFlecha(ctx, BOCATA_X, sueloY(0) - cam - 52, t);
 
     if (!puertaCercana && !munecoCerca && !Dias.munecoVisto()) exclamacion(MUNECO_X - 4, sueloY(0) - cam - 46, t);   // hasta hablar con él
     if (!mesaCerca && !canelonesProbados()) exclamacion(mesaX() - 4, sueloY(0) - cam - 44, t);              // hasta probar los canelones
+    if (!regaloCerca && regaloEnSuelo() && !santa) exclamacion(GIFT_X - 4, sueloY(0) - cam - 38, t);   // regalo sin abrir
     if (!bocataCerca && !bocadilloProbado()) exclamacion(BOCATA_X - 4, sueloY(0) - cam - 54, t);          // hasta probar el bocadillo
     ctx.restore();
+    if (santa) {                                // el trineo cruza el cielo, en coordenadas de pantalla
+      const sx = Math.round(santaX()), sy = Math.round(26 + Math.sin(santa.t * 2.4) * 5);
+      Sprites.trineo(ctx, sx, sy, 1, t);
+    }
     dibujarNieve(t);
 
     const info = Dias.info(), pista = textoPista();
@@ -418,6 +506,7 @@
     // En modo debug, ?abrir=N abre esa puerta al cargar (para probar contenido).
     const abrir = parseInt(new URLSearchParams(location.search).get('abrir'), 10);
     if (Dias.debug && abrir) Dias.abrirPuerta(abrir);
+    setTimeout(lanzarSanta, 1500);        // si ya se jugaron días con vale pendiente, Papá Noel pasa al entrar
   }).catch((err) => {
     console.error(err);
     avisar('No se pudo cargar dias.json. Abre el juego desde un servidor local o GitHub Pages.');

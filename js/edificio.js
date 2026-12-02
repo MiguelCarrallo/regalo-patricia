@@ -48,7 +48,40 @@ const Edificio = (() => {
   /* ---------- Parte estática (se dibuja una vez) ---------- */
   let fondo = null;
 
+  // Ventanas con guiño (repartidas por columnas y plantas, no todas en el centro): clave "columna,planta".
+  const ESPECIALES = { '1,1': 'hockey', '3,2': 'cocina', '3,4': 'carteles', '1,5': 'bici' };
+  const RUEDA = ['..XXXX..', '.X....X.', 'X......X', 'X......X', 'X......X', 'X......X', '.X....X.', '..XXXX..'];
+
+  // Carteles en la pared, en lugar de ventana: uno de hockey (jugador con palo) y la bandera de los Clubligans
+  function dibujarCarteles(R, wx, wy) {
+    R('#cfc8bd', wx - 6, wy - 3, 26, 2);
+    R('#e8e2d2', wx - 4, wy, 11, 16); R('#2f6ad0', wx - 3, wy + 1, 9, 14); R('#5a8fe0', wx - 3, wy + 1, 9, 2);
+    R('#ffffff', wx + 1, wy + 4, 2, 2); R('#ffffff', wx, wy + 6, 3, 4); R('#ffffff', wx - 1, wy + 10, 2, 3); R('#ffffff', wx + 2, wy + 10, 2, 3);   // jugador
+    R('#f2c94c', wx + 3, wy + 8, 1, 5); R('#f2c94c', wx + 3, wy + 12, 3, 1); R('#16161c', wx + 6, wy + 13, 1, 1);                                  // palo y bola
+    R('#f4f8ff', wx - 4, wy - 1, 1, 1); R('#f4f8ff', wx + 6, wy - 1, 1, 1);                                                                        // cinta
+    R('#5c3414', wx + 9, wy + 1, 12, 1); R('#5c3414', wx + 9, wy, 1, 3);                                                                          // asta de la bandera
+    R('#c8383f', wx + 10, wy + 2, 11, 12); R('#f4f8ff', wx + 10, wy + 6, 11, 3); R('#9c2630', wx + 10, wy + 12, 11, 2);
+    R('#f2c94c', wx + 14, wy + 4, 3, 1); R('#16161c', wx + 12, wy + 10, 7, 1);
+    for (let x = wx + 10; x < wx + 21; x += 2) R('#9c2630', x, wy + 14, 1, 2);
+  }
+
+  // Bici de carretera colgada del alféizar (por debajo de la ventana)
+  function dibujarBici(R, wx, wy) {
+    const bx = wx - 5, by = wy + 17;
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
+      if (RUEDA[j][i] === 'X') { R('#16161c', bx + i, by + 2 + j, 1, 1); R('#16161c', bx + 14 + i, by + 2 + j, 1, 1); }
+    }
+    R('#8a92b0', bx + 4, by + 6, 1, 1); R('#8a92b0', bx + 18, by + 6, 1, 1);                   // bujes
+    R('#c8383f', bx + 4, by + 5, 7, 1); R('#c8383f', bx + 7, by + 2, 1, 4); R('#c8383f', bx + 10, by + 2, 8, 1);   // cuadro
+    R('#c8383f', bx + 11, by + 2, 1, 3); R('#c8383f', bx + 17, by + 2, 1, 4); R('#c8383f', bx + 8, by + 5, 3, 1);
+    R('#16161c', bx + 6, by + 1, 3, 1); R('#16161c', bx + 17, by + 1, 3, 1); R('#16161c', bx + 19, by + 2, 1, 2);      // sillín y manillar
+    R('#8a92b0', bx + 11, by - 1, 1, 3);                                                         // colgado del gancho
+    R('#8a92b0', bx + 9, by - 2, 5, 1);
+  }
+
   function dibujarVentana(g, R, wx, wy, k, p) {
+    const especial = ESPECIALES[k + ',' + p];
+    if (especial === 'carteles') return dibujarCarteles(R, wx, wy);
     const v = azar(k, p + 7), v2 = azar(p + 3, k + 21), v3 = azar(k + 5, p + 40);
     const [alto, bajo] = v < 0.16 ? ['#9fd0ff', '#5a8fe0']     // tele encendida
       : v < 0.30 ? ['#d9a04a', '#a86a2a']                        // luz tenue
@@ -79,6 +112,17 @@ const Edificio = (() => {
     R('#3b2622', wx + 5, wy, 2, 13); R('#3b2622', wx, wy + 6, 12, 1);     // travesaños
     R('#cfc8bd', wx - 2, wy + 14, 16, 2); R('#8c857b', wx - 2, wy + 15, 16, 1);
     R('#f4f8ff', wx - 2, wy + 13, 16, 1);                                 // nieve en el alféizar
+    if (especial === 'hockey') {                                          // tele con un partido de hockey
+      R('#16161c', wx + 1, wy + 2, 10, 9); R('#cfe4ff', wx + 2, wy + 3, 8, 6); R('#9fd0ff', wx + 2, wy + 7, 8, 2);
+      R('#c8383f', wx + 5, wy + 3, 1, 6); R('#2f6ad0', wx + 3, wy + 5, 1, 2); R('#c8383f', wx + 8, wy + 4, 1, 2); R('#16161c', wx + 6, wy + 6, 1, 1);
+      R('#2b2b36', wx + 4, wy + 11, 4, 2);
+    } else if (especial === 'cocina') {                                   // cocinero con gorro y una olla humeante
+      R('#fff3b0', wx, wy, 12, 13); R('#ffd98a', wx, wy + 8, 12, 5);
+      R('#f4f8ff', wx + 3, wy + 1, 6, 3); R('#f4f8ff', wx + 4, wy, 4, 1); R('#f6cfae', wx + 4, wy + 4, 4, 3); R('#16161c', wx + 5, wy + 5, 1, 1); R('#16161c', wx + 7, wy + 5, 1, 1);
+      R('#f4f8ff', wx + 3, wy + 7, 6, 4);
+      R('#5a5f70', wx + 1, wy + 9, 5, 3); R('#8a92b0', wx + 1, wy + 9, 5, 1); R('#ffffff', wx + 2, wy + 7, 1, 1); R('#ffffff', wx + 4, wy + 6, 1, 1);
+    }
+    if (especial === 'bici') dibujarBici(R, wx, wy);
   }
 
   function crearFondo() {

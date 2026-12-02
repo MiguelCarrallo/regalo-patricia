@@ -296,6 +296,27 @@ window.JUEGOS['dia09-chocolate'] = {
       const largo = x1 - x0, p = (t * vel) % (2 * largo);
       return p < largo ? { x: x0 + p, mira: 1 } : { x: x1 - (p - largo), mira: -1 };
     }
+    // El cocinero de la casa (Miguel), en la esquina izquierda: pica sobre su tabla y de vez en cuando prueba el cazo
+    function cocinero(ctx, t) {
+      const R = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      // mesa de trabajo con tabla, cuchillo y verduras
+      R('#5c3414', 4, 112, 34, 3); R('#8f5524', 4, 109, 34, 4); R('#5c3414', 6, 115, 3, 9); R('#5c3414', 33, 115, 3, 9);
+      R('#d8b070', 10, 106, 14, 3); R('#3f8a5c', 12, 104, 3, 2); R('#c8383f', 17, 104, 3, 2); R('#f08a2c', 21, 105, 2, 2);
+      const pica = Math.floor(t * 6) % 2;
+      // cocinero: de pie junto a la mesa, de cara a ella
+      const x = 22, y = 100;
+      R('#2b2b3a', x - 3, y - 6, 3, 6); R('#2b2b3a', x + 1, y - 6, 3, 6);                     // piernas
+      R('#f4f8ff', x - 5, y - 17, 11, 12); R('#dbe5f5', x - 5, y - 8, 11, 1);                // chaquetilla
+      R('#c8383f', x - 3, y - 12, 7, 1); R('#dbe5f5', x, y - 17, 1, 9);                      // cuello y botones
+      R('#f6cfae', x - 3, y - 23, 7, 6); R('#3a2414', x - 3, y - 24, 7, 3); R(C.tinta, x + 2, y - 20, 1, 1);
+      R('#f4f8ff', x - 4, y - 31, 9, 8); R('#dbe5f5', x - 4, y - 25, 9, 1); R('#f4f8ff', x - 2, y - 33, 5, 2);   // gorro de chef
+      R('#f6cfae', x + 3, y - 13 + (pica ? 0 : -2), 4, 2);                                     // brazo que pica
+      R('#c6cbd8', x + 7, y - 12 + (pica ? 1 : -1), 3, 1);                                     // cuchillo
+      // vaho de lo que cocina, y un "ñam" de vez en cuando
+      for (let i = 0; i < 3; i++) R('#ffffff55', x + 14 + Math.round(Math.sin(t * 2 + i * 2) * 2), y - 40 - ((t * 10 + i * 8) % 18), 2, 2);
+      if (Math.floor(t / 4) % 2 === 0) texto(ctx, 'ÑAM', x + 18, y - 38, C.oroClaro, { centro: true, sombra: C.tinta });
+    }
+
     function mascotasCocina(ctx, t) {
       Comun.mascota(ctx, 'holly', 300, 184, -1, t, 'dormida', 2);
       const s = vaiven(t + 20, 16, 100, 230), l = vaiven(t, 14, 22, 100);
@@ -311,6 +332,7 @@ window.JUEGOS['dia09-chocolate'] = {
       ctx.scale(d.K, d.K);
       ctx.drawImage(fondo || (fondo = crearFondo()), 0, 0);
       for (const p of PUESTOS) puesto(ctx, p, api.t);
+      cocinero(ctx, api.t);
       mascotasCocina(ctx, api.t);
       // resalte del puesto que tiene delante
       if (cercano) {

@@ -76,5 +76,12 @@ El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll.
 
 - La coneja rosa del balcón de la planta 3 (personaje original) saluda y enseña un corazón cuando Patricia pasa cerca; está en `dibujarConeja` de `js/edificio.js`.
 
+- Ventanas con guiño del edificio (`ESPECIALES` en `js/edificio.js`, repartidas por columnas y plantas): tele con partido de hockey (planta 1, izquierda), cocinero con gorro (planta 2, derecha), bici de carretera colgada (planta 5, izquierda) y carteles de hockey y bandera de los Clubligans (planta 4, derecha).
+- Los Clubligans animan en el parque (`clubligans` en `juegos/extra-parque.js`) y un cocinero pica verdura en la cocina del día 9 (`cocinero` en `juegos/dia09-chocolate.js`).
+- Final del día 24: tras el diálogo hay una fiesta con todos saltando, fuegos artificiales, confeti y la estrella brillando (`fiesta` en `juegos/dia24-persecucion.js`).
+
+## Regalos de Papá Noel y vales
+Al volver de jugar a una puerta, si ya se ha jugado el día `tras` de algún vale (`dias.json` → `vales`: `id`, `tras`, `titulo`, `texto`), Papá Noel cruza el cielo en trineo y deja un regalo grande en la entrada del edificio (planta baja, entre las puertas 1 y 2). Patricia se acerca, pulsa Espacio (o ABRIR) y lo abre con el minijuego `juegos/extra-regalo.js` (rascar el papel); al terminar se le enseña el vale. Solo hay un regalo en el suelo a la vez. El estado (`llegados` y `abiertos`) se guarda en `localStorage` (`adviento.vales`). Para cambiar qué vale llega tras qué día, basta con editar `tras` en `dias.json`.
+
 ## Créditos
 Este calendario está adaptado del proyecto original **calendario-adviento** de Diego Porras Arce: <https://github.com/diegoporrasarce/calendario-adviento>. De él salen la idea, el estilo de píxel gordo y la estructura del edificio con sus 24 puertas; los textos, las fotos, los personajes y los minijuegos de esta versión se han hecho para Patricia.

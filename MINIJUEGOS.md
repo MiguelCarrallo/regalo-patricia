@@ -181,3 +181,14 @@ Plataformas de lado en el que eres Lambin. Se llega desde el parque: en la esqui
 - **Nivel:** se construye en el código con helpers (`suelo`, `hueco`, `valla`, `tunel`, `caja`, `via`, `movil`, `muelle`, `bola`, `carambano`, `bandera`, `hueso`, `fila`) por tramos numerados; las coordenadas son x hacia la derecha e y = 0 en el suelo (arriba, negativo).
 - **Pruebas:** en modo debug, `agilityDebug()` (estado), `agilityIr(x)` (teletransporta y fija punto de control) y `agilitySim()` (un robot juega todo el circuito sin dibujar y devuelve si se puede completar, el tiempo y dónde muere).
 - **Ojo:** un juego que se destruye desde su propio `actualizar` (como hace el parque con `cambiarExtra`) no debe seguir actualizándose: `crearJuego` ya corta el bucle (`if (terminado) return`) y el parque usa un indicador `saliendo`.
+
+## Juego extra: El regalo de Papá Noel (vales)
+
+Se abre desde el regalo grande que deja Papá Noel en la entrada (ver README, «Regalos de Papá Noel y vales»). Hay que rascar el papel de regalo: ratón o dedo arrastrando, o teclado con flechas y Espacio; al rascar el 70 % se destapa el vale.
+
+- **Archivo:** `juegos/extra-regalo.js`. Datos: `dias.json` → `regalo` (`titulo`, `instruccion`) y `vales`; el vale concreto llega en `datos.vale` desde `abrirExtra('regalo', {...})`.
+- No se puede perder. `alCompletar` (en `js/main.js`) marca el vale como abierto solo si se termina el juego.
+
+### Final del día 24 (fiesta)
+Tras el diálogo con el autor, el estado `fiesta` de `juegos/dia24-persecucion.js` muestra el rótulo del día, la estrella grande, fuegos artificiales, confeti y a todos saltando. Dura unos 11 s (o se salta tocando pasados 3,5 s). En modo debug, `persecucionIr('fiesta')` salta directamente a ella.
+
