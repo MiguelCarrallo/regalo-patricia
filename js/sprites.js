@@ -351,6 +351,18 @@ const Sprites = (() => {
     rect(ctx, lazo, x + Math.floor(w / 2) - 1, y - 1, 1, 1); rect(ctx, lazo, x + Math.floor(w / 2) + 1, y - 1, 1, 1);
   }
 
+  // Escudo de los Clubligans: una V con dos franjas (azul marino por fuera y amarilla por dentro), de 9x9 píxeles.
+  // (x, y) = esquina superior izquierda; k = tamaño del píxel
+  function escudoV(ctx, x, y, k = 1) {
+    const N = '#0a2260', A = '#fff200';
+    for (let i = 0; i < 8; i++) {
+      const a = Math.floor(i / 2);
+      for (const [cx, c] of [[a, N], [a + 1, A], [7 - a, A], [8 - a, N]]) { ctx.fillStyle = c; ctx.fillRect(x + cx * k, y + i * k, k, k); }
+    }
+    ctx.fillStyle = N; ctx.fillRect(x + 4 * k, y + 8 * k, k, k); ctx.fillRect(x + 3 * k, y + 7 * k, 3 * k, k);
+    ctx.fillStyle = A; ctx.fillRect(x + 4 * k, y + 6 * k, k, k);
+  }
+
   /* ---------- Retratos para los diálogos (32x40), como arrays de píxeles ---------- */
   const RETRATOS = {
     patricia: {
@@ -589,5 +601,5 @@ const Sprites = (() => {
   }
 
   return { pintarRetrato, umbral, tramar, lienzoAux, P, rect, disco, numero, anchoNumero, personaje, papaNoel, humo,
-           luna, nube, candado, abeto, trineo, muneco, corona, regalo, mesaCanelones, ventanillaBocadillos };
+           luna, nube, candado, abeto, trineo, muneco, corona, regalo, escudoV, mesaCanelones, ventanillaBocadillos };
 })();

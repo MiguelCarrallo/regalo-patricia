@@ -76,7 +76,7 @@ El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll.
 
 - La coneja rosa del balcón de la planta 3 (personaje original) saluda y enseña un corazón cuando Patricia pasa cerca; está en `dibujarConeja` de `js/edificio.js`.
 
-- Ventanas con guiño del edificio (`ESPECIALES` en `js/edificio.js`, repartidas por columnas y plantas): tele con partido de hockey (planta 1, izquierda), cocinero con gorro (planta 2, derecha), bici de carretera colgada (planta 5, izquierda) y carteles de hockey y bandera de los Clubligans (planta 4, derecha).
+- Ventanas con guiño del edificio (`ESPECIALES` en `js/edificio.js`, repartidas por columnas y plantas): tele con partido de hockey (planta 1, izquierda), cocinero con gorro (planta 2, derecha), bici de carretera colgada (planta 5, izquierda) y carteles y bandera de los Clubligans con su escudo (la V azul y amarilla, `Sprites.escudoV`) (planta 4, derecha).
 - Los Clubligans animan en el parque (`clubligans` en `juegos/extra-parque.js`) y un cocinero pica verdura en la cocina del día 9 (`cocinero` en `juegos/dia09-chocolate.js`).
 - Final del día 24: tras el diálogo hay una fiesta con todos saltando, fuegos artificiales, confeti y la estrella brillando (`fiesta` en `juegos/dia24-persecucion.js`).
 

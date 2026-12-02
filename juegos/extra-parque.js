@@ -256,27 +256,27 @@ window.JUEGOS['extra-parque'] = {
     function clubligans(ctx, t) {
       const { ancho, hor } = escena;
       const x0 = Math.round(ancho * 0.12), y = hor + 30, R = (c, x, yy, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, yy, w, h); };
-      const rotulo = 'CLUBLIGANS', ww = Comun.medir(rotulo) + 10;
-      // pancarta entre dos palos
+      const rotulo = 'CLUBLIGANS', ww = Comun.medir(rotulo) + 24;
+      // pancarta entre dos palos: tela azul marino con franja amarilla, el escudo a la izquierda y el nombre
       R('#5c3414', x0 - 2, y - 36, 2, 36); R('#5c3414', x0 + ww, y - 36, 2, 36);
-      R(C.tinta, x0 - 1, y - 38, ww + 2, 13); R('#2f6ad0', x0, y - 37, ww, 11); R('#5a8fe0', x0, y - 37, ww, 1);
-      for (let i = 0; i < ww; i += 2) R('#244f9e', x0 + i, y - 27, 1, 1);
-      texto(ctx, rotulo, x0 + 5, y - 35, C.blanco);
+      R(C.tinta, x0 - 1, y - 39, ww + 2, 14); R('#0a2260', x0, y - 38, ww, 12); R('#fff200', x0, y - 28, ww, 2);
+      R('#ffffff', x0 + 2, y - 37, 11, 11); Sprites.escudoV(ctx, x0 + 3, y - 36);
+      texto(ctx, rotulo, x0 + 16, y - 36, C.blanco);
       // aficionados
-      const colores = ['#c8383f', '#3f8a5c', '#f08a2c', '#6e1c84', '#f2c94c'];
+      const colores = ['#c8383f', '#3f8a5c', '#f08a2c', '#6e1c84', '#f4f8ff'];
       for (let i = 0; i < 5; i++) {
         const fx = x0 + 6 + Math.round(i * (ww - 12) / 4), ciclo = (t * 1.6 + i * 0.37) % 1;
         const salto = Math.max(0, Math.sin(ciclo * Math.PI * 2)) * 4, yy = y - Math.round(salto);
-        const cuerpo = colores[i], bufanda = i % 2 ? '#2f6ad0' : C.blanco;
+        const cuerpo = colores[i], bufanda = i % 2 ? '#0a2260' : '#fff200';
         R('#2b2b3a', fx - 2, yy - 6, 2, 6); R('#2b2b3a', fx + 1, yy - 6, 2, 6);
         R(cuerpo, fx - 3, yy - 15, 7, 10);
         R(bufanda, fx - 3, yy - 16, 7, 2); R(bufanda, fx + 2, yy - 14, 2, 5);
         R(C.piel, fx - 2, yy - 21, 5, 5); R(C.tinta, fx - 1, yy - 19, 1, 1); R(C.tinta, fx + 1, yy - 19, 1, 1);
-        R(i % 2 ? '#2f6ad0' : '#c8383f', fx - 2, yy - 23, 5, 3);
+        R(i % 2 ? '#fff200' : '#0a2260', fx - 2, yy - 23, 5, 3);
         // brazos arriba; uno de cada dos agita la bufanda
         const arriba = Math.floor(t * 4 + i) % 2;
         R(cuerpo, fx - 5, yy - (arriba ? 22 : 18), 2, arriba ? 8 : 5); R(cuerpo, fx + 4, yy - (arriba ? 18 : 22), 2, arriba ? 5 : 8);
-        if (i % 2 === 0) { R(bufanda, fx - 7, yy - (arriba ? 25 : 21), 6, 2); R('#2f6ad0', fx - 1, yy - (arriba ? 25 : 21), 2, 2); }
+        if (i % 2 === 0) { R(bufanda, fx - 7, yy - (arriba ? 25 : 21), 6, 2); R(i % 4 ? '#0a2260' : '#fff200', fx - 1, yy - (arriba ? 25 : 21), 2, 2); }
       }
       // de vez en cuando, un grito
       if (Math.floor(t / 3) % 2 === 0 && Math.floor(t * 5) % 2) texto(ctx, '¡VAMOS!', x0 + Math.round(ww / 2), y - 52, C.oroClaro, { centro: true, sombra: C.tinta });

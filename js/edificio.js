@@ -53,16 +53,18 @@ const Edificio = (() => {
   const RUEDA = ['..XXXX..', '.X....X.', 'X......X', 'X......X', 'X......X', 'X......X', '.X....X.', '..XXXX..'];
 
   // Carteles en la pared, en lugar de ventana: uno de hockey (jugador con palo) y la bandera de los Clubligans
-  function dibujarCarteles(R, wx, wy) {
+  function dibujarCarteles(R, wx, wy, g) {
     R('#cfc8bd', wx - 6, wy - 3, 26, 2);
-    R('#e8e2d2', wx - 4, wy, 11, 16); R('#2f6ad0', wx - 3, wy + 1, 9, 14); R('#5a8fe0', wx - 3, wy + 1, 9, 2);
-    R('#ffffff', wx + 1, wy + 4, 2, 2); R('#ffffff', wx, wy + 6, 3, 4); R('#ffffff', wx - 1, wy + 10, 2, 3); R('#ffffff', wx + 2, wy + 10, 2, 3);   // jugador
-    R('#f2c94c', wx + 3, wy + 8, 1, 5); R('#f2c94c', wx + 3, wy + 12, 3, 1); R('#16161c', wx + 6, wy + 13, 1, 1);                                  // palo y bola
-    R('#f4f8ff', wx - 4, wy - 1, 1, 1); R('#f4f8ff', wx + 6, wy - 1, 1, 1);                                                                        // cinta
-    R('#5c3414', wx + 9, wy + 1, 12, 1); R('#5c3414', wx + 9, wy, 1, 3);                                                                          // asta de la bandera
-    R('#c8383f', wx + 10, wy + 2, 11, 12); R('#f4f8ff', wx + 10, wy + 6, 11, 3); R('#9c2630', wx + 10, wy + 12, 11, 2);
-    R('#f2c94c', wx + 14, wy + 4, 3, 1); R('#16161c', wx + 12, wy + 10, 7, 1);
-    for (let x = wx + 10; x < wx + 21; x += 2) R('#9c2630', x, wy + 14, 1, 2);
+    // cartel del club: fondo blanco con el escudo (la V azul y amarilla) y una franja de colores
+    R('#e8e2d2', wx - 4, wy, 11, 16); R('#ffffff', wx - 3, wy + 1, 9, 14);
+    Sprites.escudoV(g, wx - 3, wy + 2);
+    R('#0a2260', wx - 3, wy + 12, 9, 2); R('#fff200', wx - 3, wy + 14, 9, 1);
+    R('#f4f8ff', wx - 4, wy - 1, 1, 1); R('#f4f8ff', wx + 6, wy - 1, 1, 1);                                                    // cinta
+    // bandera de los Clubligans
+    R('#5c3414', wx + 9, wy + 1, 12, 1); R('#5c3414', wx + 9, wy, 1, 3);
+    R('#ffffff', wx + 10, wy + 2, 11, 12); R('#cfc8bd', wx + 10, wy + 13, 11, 1);
+    Sprites.escudoV(g, wx + 11, wy + 3);
+    for (let x = wx + 10; x < wx + 21; x += 2) R('#0a2260', x, wy + 14, 1, 2);
   }
 
   // Bici de carretera colgada del alféizar (por debajo de la ventana)
@@ -81,7 +83,7 @@ const Edificio = (() => {
 
   function dibujarVentana(g, R, wx, wy, k, p) {
     const especial = ESPECIALES[k + ',' + p];
-    if (especial === 'carteles') return dibujarCarteles(R, wx, wy);
+    if (especial === 'carteles') return dibujarCarteles(R, wx, wy, g);
     const v = azar(k, p + 7), v2 = azar(p + 3, k + 21), v3 = azar(k + 5, p + 40);
     const [alto, bajo] = v < 0.16 ? ['#9fd0ff', '#5a8fe0']     // tele encendida
       : v < 0.30 ? ['#d9a04a', '#a86a2a']                        // luz tenue
